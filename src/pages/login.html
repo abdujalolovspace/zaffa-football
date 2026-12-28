@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaffa Football | Admin Login</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="../output.css">
+</head>
+
+<body class="overflow-x-hidden bg-[#020817] text-[#eaf2ff] inter-400 selection:bg-[#0f7cff]/45 selection:text-white">
+
+    <main class="min-h-screen flex items-center justify-center px-4 py-10">
+
+        <section class="w-full max-w-[460px]">
+
+            <!-- LOGO -->
+            <div class="mb-8 text-center">
+                <div class="mx-auto mb-5 flex h-18 w-18 items-center justify-center rounded-3xl bg-blue-600 text-white shadow-[0_0_35px_rgba(37,99,235,0.45)]">
+                    <i class="fa-solid fa-user-shield text-3xl"></i>
+                </div>
+
+                <h1 class="exo-700 text-[32px] leading-none tracking-[1px] uppercase text-white">
+                    ZAFFA <span class="text-blue-600">ADMIN</span>
+                </h1>
+
+                <p class="inter-500 mt-3 text-[15px] text-[#94a3b8]">
+                    Admin panelga kirish
+                </p>
+            </div>
+
+            <!-- LOGIN CARD -->
+            <div class="rounded-[28px] border border-[#0f7cff]/20 bg-[#07111f] p-6 shadow-[0_0_45px_rgba(15,124,255,0.12)] max-[480px]:p-5">
+
+                <form action="#" method="POST" class="space-y-5">
+
+                    <!-- EMAIL -->
+                    <div>
+                        <label class="inter-700 mb-2 block text-[13px] text-[#cfd7e6]">
+                            Email
+                        </label>
+
+                        <div class="flex h-13 items-center rounded-2xl border border-white/10 bg-[#101f33] transition-all duration-300 focus-within:border-blue-600 focus-within:shadow-[0_0_0_3px_rgba(15,124,255,0.12)]">
+                            <span class="flex h-full w-13 items-center justify-center text-[#64748b]">
+                                <i class="fa-solid fa-envelope"></i>
+                            </span>
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="email@example.com"
+                                required
+                                class="h-full flex-1 bg-transparent pr-4 text-white outline-none placeholder:text-[#64748b]"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div>
+                        <label class="inter-700 mb-2 block text-[13px] text-[#cfd7e6]">
+                            Parol
+                        </label>
+
+                        <div class="flex h-13 items-center rounded-2xl border border-white/10 bg-[#101f33] transition-all duration-300 focus-within:border-blue-600 focus-within:shadow-[0_0_0_3px_rgba(15,124,255,0.12)]">
+                            <span class="flex h-full w-13 items-center justify-center text-[#64748b]">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+
+                            <input
+                                id="adminPassword"
+                                type="password"
+                                name="password"
+                                placeholder="••••••••"
+                                required
+                                class="h-full flex-1 bg-transparent text-white outline-none placeholder:text-[#64748b]"
+                            >
+
+                            <button
+                                id="togglePassword"
+                                type="button"
+                                class="flex h-full w-13 items-center justify-center text-[#64748b] transition hover:text-blue-500 cursor-pointer"
+                                aria-label="Parolni ko‘rsatish"
+                            >
+                                <i id="passwordIcon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- REMEMBER -->
+                    <label class="flex w-fit items-center gap-3 cursor-pointer select-none">
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            class="h-4 w-4 accent-blue-600"
+                        >
+
+                        <span class="inter-500 text-sm text-[#94a3b8]">
+                            Eslab qolish
+                        </span>
+                    </label>
+
+                    <!-- BUTTON -->
+                    <button
+                        type="submit"
+                        class="inter-800 h-13 w-full rounded-2xl bg-blue-600 text-white shadow-[0_18px_35px_rgba(15,124,255,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#005ed1] hover:shadow-[0_0_32px_rgba(15,124,255,0.45)] cursor-pointer"
+                    >
+                        Kirish
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- BACK -->
+            <div class="mt-6 text-center">
+                <a
+                    href="../../index.html"
+                    class="inter-600 inline-flex items-center gap-2 text-sm text-[#94a3b8] transition hover:text-blue-500"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Saytga qaytish
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const adminPassword = document.getElementById('adminPassword');
+        const passwordIcon = document.getElementById('passwordIcon');
+
+        togglePassword.addEventListener('click', function () {
+            const isHidden = adminPassword.type === 'password';
+
+            adminPassword.type = isHidden ? 'text' : 'password';
+
+            passwordIcon.classList.toggle('fa-eye');
+            passwordIcon.classList.toggle('fa-eye-slash');
+        });
+    </script>
+
+</body>
+</html>

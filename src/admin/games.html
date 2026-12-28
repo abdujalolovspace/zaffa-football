@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAFFA Football | Admin Games</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-[#020817] text-white">
+
+    <div class="min-h-screen bg-[#020817]">
+
+        <!-- SIDEBAR OVERLAY -->
+        <div id="sidebarOverlay"
+            class="fixed inset-0 z-[80] hidden bg-black/60 backdrop-blur-sm max-[900px]:block max-[900px]:opacity-0 max-[900px]:pointer-events-none transition-all duration-300">
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar"
+            class="fixed left-0 top-0 z-[90] h-screen w-[280px] border-r border-white/10 bg-[#050d19] px-4 py-5 transition-all duration-300 max-[900px]:-translate-x-full">
+
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f7cff] text-white shadow-[0_0_28px_rgba(15,124,255,0.45)]">
+                        <i class="fa-solid fa-futbol text-[20px]"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="exo-700 text-[20px] leading-none uppercase tracking-[1px]">ZAFFA</h1>
+                        <p class="inter-700 mt-1 text-[11px] uppercase tracking-[1.6px] text-[#60a5fa]">
+                            Football Admin
+                        </p>
+                    </div>
+                </a>
+
+                <button id="sidebarClose"
+                    class="hidden h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white max-[900px]:flex">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="mt-6 rounded-3xl border border-white/10 bg-[#07111f] p-4">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0f7cff]/15 text-[#60a5fa]">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="inter-700 text-[14px]">Admin</h3>
+                        <p class="inter-400 mt-0.5 text-[12px] text-[#94a3b8]">Boshqaruvchi</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="mt-6 space-y-2">
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-chart-pie w-5 text-[#60a5fa]"></i>
+                    Dashboard
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl bg-[#0f7cff] px-4 py-3 inter-700 text-[14px] text-white shadow-[0_0_24px_rgba(15,124,255,0.35)]">
+                    <i class="fa-solid fa-calendar-days w-5"></i>
+                    O‘yinlar
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-users w-5 text-[#60a5fa]"></i>
+                    Futbolchilar
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-chart-line w-5 text-[#60a5fa]"></i>
+                    Statistika
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-images w-5 text-[#60a5fa]"></i>
+                    Galereya
+                </a>
+            </nav>
+
+            <div class="absolute bottom-5 left-4 right-4">
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 inter-700 text-[14px] text-red-400 transition hover:bg-red-500/15">
+                    <i class="fa-solid fa-arrow-right-from-bracket w-5"></i>
+                    Chiqish
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <div class="pl-[280px] max-[900px]:pl-0">
+
+            <!-- TOPBAR -->
+            <header class="sticky top-0 z-[60] border-b border-white/10 bg-[#020817]/80 backdrop-blur-xl">
+                <div class="flex min-h-[78px] items-center justify-between gap-4 px-6 max-[700px]:px-4">
+
+                    <div class="flex items-center gap-4">
+                        <button id="sidebarOpen"
+                            class="hidden h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-[#07111f] text-white max-[900px]:flex">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                        <div>
+                            <p class="inter-600 text-[12px] uppercase tracking-[1.6px] text-[#60a5fa]">
+                                Admin panel
+                            </p>
+                            <h2 class="exo-700 mt-1 text-[22px] uppercase max-[600px]:text-[18px]">
+                                O‘yinlar
+                            </h2>
+                        </div>
+                    </div>
+
+                    <button id="openCreateGameModal"
+                        class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 py-3 inter-700 text-[14px] text-white shadow-[0_0_28px_rgba(15,124,255,0.35)] transition hover:bg-[#2f8cff] max-[600px]:px-4">
+                        <i class="fa-solid fa-plus"></i>
+                        <span class="max-[600px]:hidden">Yangi o‘yin</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <main class="px-6 py-7 max-[700px]:px-4">
+
+                <!-- PAGE HEADER -->
+                <section
+                    class="relative overflow-hidden rounded-[32px] border border-white/10 bg-[#07111f] p-7 shadow-[0_0_45px_rgba(15,124,255,0.10)] max-[700px]:p-5">
+
+                    <div
+                        class="pointer-events-none absolute right-[-120px] top-[-120px] h-[280px] w-[280px] rounded-full bg-[#0f7cff]/20 blur-[80px]">
+                    </div>
+
+                    <div class="relative z-10 flex items-center justify-between gap-5 max-[850px]:flex-col max-[850px]:items-start">
+                        <div>
+                            <p class="inter-700 text-[13px] uppercase tracking-[1.8px] text-[#0f7cff]">
+                                O‘yinlarni boshqarish
+                            </p>
+
+                            <h1 class="exo-700 mt-3 text-[36px] uppercase leading-tight max-[700px]:text-[28px]">
+                                Barcha o‘yinlar
+                            </h1>
+
+                            <p class="inter-400 mt-3 max-w-[720px] text-[14px] leading-[1.8] text-[#94a3b8]">
+                                Bu yerda barcha yaratilgan o‘yinlar karta ko‘rinishida chiqadi. Har bir o‘yinga kirib,
+                                futbolchilar, gollar, assistlar, seyflar va umumiy statistikani ko‘rish mumkin.
+                            </p>
+                        </div>
+
+                        <button id="openCreateGameModalHero"
+                            class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 py-3 inter-700 text-[14px] text-white shadow-[0_0_28px_rgba(15,124,255,0.35)] transition hover:bg-[#2f8cff]">
+                            <i class="fa-solid fa-plus"></i>
+                            O‘yin yaratish
+                        </button>
+                    </div>
+                </section>
+
+                <!-- FILTER -->
+                <section class="mt-6 rounded-3xl border border-white/10 bg-[#07111f] p-5 shadow-[0_0_40px_rgba(15,124,255,0.08)]">
+                    <div class="grid grid-cols-[1fr_220px_220px_auto] gap-4 max-[1180px]:grid-cols-2 max-[700px]:grid-cols-1">
+
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#64748b]"></i>
+                            <input type="text" placeholder="O‘yin nomi bo‘yicha qidirish..."
+                                class="h-12 w-full rounded-2xl border border-white/10 bg-[#020817] pl-11 pr-4 inter-500 text-[14px] text-white outline-none transition placeholder:text-[#64748b] focus:border-[#0f7cff]/60">
+                        </div>
+
+                        <select
+                            class="h-12 w-full rounded-2xl border border-white/10 bg-[#020817] px-4 inter-500 text-[14px] text-white outline-none transition focus:border-[#0f7cff]/60">
+                            <option>Barcha statuslar</option>
+                            <option>Active</option>
+                            <option>Kutilmoqda</option>
+                            <option>Tugagan</option>
+                        </select>
+
+                        <input type="date"
+                            class="h-12 w-full rounded-2xl border border-white/10 bg-[#020817] px-4 inter-500 text-[14px] text-white outline-none transition focus:border-[#0f7cff]/60">
+
+                        <button
+                            class="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 inter-700 text-[14px] text-white transition hover:border-[#0f7cff]/50 hover:bg-[#0f7cff]/10">
+                            <i class="fa-solid fa-filter"></i>
+                            Filter
+                        </button>
+                    </div>
+                </section>
+
+                <!-- GAMES CARDS -->
+                <section class="mt-6 grid grid-cols-3 gap-5 max-[1250px]:grid-cols-2 max-[760px]:grid-cols-1">
+
+                    <!-- CARD 1 -->
+                    <article
+                        class="group overflow-hidden rounded-[30px] border border-white/10 bg-[#07111f] shadow-[0_0_40px_rgba(15,124,255,0.08)] transition hover:-translate-y-1 hover:border-[#0f7cff]/50 hover:shadow-[0_20px_55px_rgba(15,124,255,0.16)]">
+
+                        <div class="relative h-[170px] overflow-hidden bg-[#020817]">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80"
+                                class="h-full w-full object-cover opacity-70 transition duration-500 group-hover:scale-105" alt="">
+
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#07111f] via-[#07111f]/25 to-transparent"></div>
+
+                            <div class="absolute left-4 top-4">
+                                <span class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 inter-700 text-[12px] text-emerald-400 backdrop-blur-md">
+                                    Active
+                                </span>
+                            </div>
+
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <h3 class="exo-700 text-[22px] uppercase leading-tight text-white">
+                                    Yakshanba futbol o‘yini
+                                </h3>
+                                <p class="inter-500 mt-1 text-[13px] text-[#cbd5e1]">
+                                    ID: #GAME-024
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Sana</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">26.05.2026</h4>
+                                </div>
+
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Vaqt</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">19:00</h4>
+                                </div>
+
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Joy</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">ZAFFA Arena</h4>
+                                </div>
+
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Futbolchilar</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">18 / 22</h4>
+                                </div>
+                            </div>
+
+                            <div class="mt-5">
+                                <div class="mb-2 flex items-center justify-between">
+                                    <span class="inter-600 text-[13px] text-[#94a3b8]">Ro‘yxat to‘lishi</span>
+                                    <span class="inter-700 text-[13px] text-[#60a5fa]">82%</span>
+                                </div>
+
+                                <div class="h-2.5 overflow-hidden rounded-full bg-white/10">
+                                    <div class="h-full w-[82%] rounded-full bg-[#0f7cff] shadow-[0_0_18px_rgba(15,124,255,0.7)]"></div>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 flex items-center gap-3">
+                                <a href="gameDetail.html"
+                                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-4 py-3 inter-700 text-[14px] text-white transition hover:bg-[#2f8cff]">
+                                    Batafsil
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+
+                                <button
+                                    class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[#94a3b8] transition hover:border-[#0f7cff]/50 hover:text-white">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+
+                                <button
+                                    class="flex h-12 w-12 items-center justify-center rounded-2xl border border-red-500/20 bg-red-500/10 text-red-400 transition hover:bg-red-500/15">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CARD 2 -->
+                    <article
+                        class="group overflow-hidden rounded-[30px] border border-white/10 bg-[#07111f] shadow-[0_0_40px_rgba(15,124,255,0.08)] transition hover:-translate-y-1 hover:border-[#0f7cff]/50 hover:shadow-[0_20px_55px_rgba(15,124,255,0.16)]">
+
+                        <div class="relative h-[170px] overflow-hidden bg-[#020817]">
+                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80"
+                                class="h-full w-full object-cover opacity-70 transition duration-500 group-hover:scale-105" alt="">
+
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#07111f] via-[#07111f]/25 to-transparent"></div>
+
+                            <div class="absolute left-4 top-4">
+                                <span class="rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1 inter-700 text-[12px] text-red-400 backdrop-blur-md">
+                                    Tugagan
+                                </span>
+                            </div>
+
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <h3 class="exo-700 text-[22px] uppercase leading-tight text-white">
+                                    Haftalik match
+                                </h3>
+                                <p class="inter-500 mt-1 text-[13px] text-[#cbd5e1]">
+                                    ID: #GAME-023
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Sana</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">19.05.2026</h4>
+                                </div>
+
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Vaqt</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">20:00</h4>
+                                </div>
+
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Joy</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">Mini stadion</h4>
+                                </div>
+
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Futbolchilar</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">22 / 22</h4>
+                                </div>
+                            </div>
+
+                            <div class="mt-5">
+                                <div class="mb-2 flex items-center justify-between">
+                                    <span class="inter-600 text-[13px] text-[#94a3b8]">Ro‘yxat to‘lishi</span>
+                                    <span class="inter-700 text-[13px] text-emerald-400">100%</span>
+                                </div>
+
+                                <div class="h-2.5 overflow-hidden rounded-full bg-white/10">
+                                    <div class="h-full w-full rounded-full bg-emerald-500"></div>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 flex items-center gap-3">
+                                <a href="./game-detail.html"
+                                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-4 py-3 inter-700 text-[14px] text-white transition hover:bg-[#2f8cff]">
+                                    Batafsil
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+
+                                <button
+                                    class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[#94a3b8] transition hover:border-[#0f7cff]/50 hover:text-white">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+
+                                <button
+                                    class="flex h-12 w-12 items-center justify-center rounded-2xl border border-red-500/20 bg-red-500/10 text-red-400 transition hover:bg-red-500/15">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CARD 3 -->
+                    <article
+                        class="group overflow-hidden rounded-[30px] border border-white/10 bg-[#07111f] shadow-[0_0_40px_rgba(15,124,255,0.08)] transition hover:-translate-y-1 hover:border-[#0f7cff]/50 hover:shadow-[0_20px_55px_rgba(15,124,255,0.16)]">
+
+                        <div class="relative h-[170px] overflow-hidden bg-[#020817]">
+                            <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=900&q=80"
+                                class="h-full w-full object-cover opacity-70 transition duration-500 group-hover:scale-105" alt="">
+
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#07111f] via-[#07111f]/25 to-transparent"></div>
+
+                            <div class="absolute left-4 top-4">
+                                <span class="rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 inter-700 text-[12px] text-amber-400 backdrop-blur-md">
+                                    Kutilmoqda
+                                </span>
+                            </div>
+
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <h3 class="exo-700 text-[22px] uppercase leading-tight text-white">
+                                    Mini turnir
+                                </h3>
+                                <p class="inter-500 mt-1 text-[13px] text-[#cbd5e1]">
+                                    ID: #GAME-022
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Sana</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">12.05.2026</h4>
+                                </div>
+
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Vaqt</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">18:30</h4>
+                                </div>
+
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Joy</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">ZAFFA Arena</h4>
+                                </div>
+
+                                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                    <p class="inter-500 text-[12px] text-[#64748b]">Futbolchilar</p>
+                                    <h4 class="inter-700 mt-1 text-[14px] text-white">16 / 20</h4>
+                                </div>
+                            </div>
+
+                            <div class="mt-5">
+                                <div class="mb-2 flex items-center justify-between">
+                                    <span class="inter-600 text-[13px] text-[#94a3b8]">Ro‘yxat to‘lishi</span>
+                                    <span class="inter-700 text-[13px] text-amber-400">80%</span>
+                                </div>
+
+                                <div class="h-2.5 overflow-hidden rounded-full bg-white/10">
+                                    <div class="h-full w-[80%] rounded-full bg-amber-500"></div>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 flex items-center gap-3">
+                                <a href="./game-detail.html"
+                                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-4 py-3 inter-700 text-[14px] text-white transition hover:bg-[#2f8cff]">
+                                    Batafsil
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+
+                                <button
+                                    class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[#94a3b8] transition hover:border-[#0f7cff]/50 hover:text-white">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+
+                                <button
+                                    class="flex h-12 w-12 items-center justify-center rounded-2xl border border-red-500/20 bg-red-500/10 text-red-400 transition hover:bg-red-500/15">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- CREATE GAME MODAL -->
+    <div id="createGameModal"
+        class="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 px-4 opacity-0 pointer-events-none backdrop-blur-sm transition-all duration-300">
+
+        <div id="createGameModalBox"
+            class="max-h-[92vh] w-full max-w-[760px] scale-95 overflow-y-auto rounded-[32px] border border-white/10 bg-[#07111f] shadow-[0_0_60px_rgba(15,124,255,0.18)] transition-all duration-300">
+
+            <div class="sticky top-0 z-10 border-b border-white/10 bg-[#07111f]/95 px-6 py-5 backdrop-blur-xl">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="inter-700 text-[12px] uppercase tracking-[1.7px] text-[#0f7cff]">
+                            Yangi o‘yin
+                        </p>
+                        <h2 class="exo-700 mt-1 text-[26px] uppercase">
+                            O‘yin yaratish
+                        </h2>
+                    </div>
+
+                    <button id="closeCreateGameModal"
+                        class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[#94a3b8] transition hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400">
+                        <i class="fa-solid fa-xmark text-[18px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <form class="p-6">
+                <div class="grid grid-cols-2 gap-4 max-[700px]:grid-cols-1">
+
+                    <div class="col-span-2 max-[700px]:col-span-1">
+                        <label class="inter-700 mb-2 block text-[13px] text-white">O‘yin nomi</label>
+                        <input type="text" placeholder="Masalan: Yakshanba futbol o‘yini"
+                            class="h-12 w-full rounded-2xl border border-white/10 bg-[#020817] px-4 inter-500 text-[14px] text-white outline-none placeholder:text-[#64748b] focus:border-[#0f7cff]/60">
+                    </div>
+
+                    <div>
+                        <label class="inter-700 mb-2 block text-[13px] text-white">Sana</label>
+                        <input type="date"
+                            class="h-12 w-full rounded-2xl border border-white/10 bg-[#020817] px-4 inter-500 text-[14px] text-white outline-none focus:border-[#0f7cff]/60">
+                    </div>
+
+                    <div>
+                        <label class="inter-700 mb-2 block text-[13px] text-white">Vaqt</label>
+                        <input type="time"
+                            class="h-12 w-full rounded-2xl border border-white/10 bg-[#020817] px-4 inter-500 text-[14px] text-white outline-none focus:border-[#0f7cff]/60">
+                    </div>
+
+                    <div>
+                        <label class="inter-700 mb-2 block text-[13px] text-white">Joylashuv</label>
+                        <input type="text" placeholder="Masalan: ZAFFA Arena"
+                            class="h-12 w-full rounded-2xl border border-white/10 bg-[#020817] px-4 inter-500 text-[14px] text-white outline-none placeholder:text-[#64748b] focus:border-[#0f7cff]/60">
+                    </div>
+
+                    <div>
+                        <label class="inter-700 mb-2 block text-[13px] text-white">Maksimal futbolchilar</label>
+                        <input type="number" placeholder="22"
+                            class="h-12 w-full rounded-2xl border border-white/10 bg-[#020817] px-4 inter-500 text-[14px] text-white outline-none placeholder:text-[#64748b] focus:border-[#0f7cff]/60">
+                    </div>
+
+                    <div>
+                        <label class="inter-700 mb-2 block text-[13px] text-white">Narx</label>
+                        <input type="number" placeholder="50000"
+                            class="h-12 w-full rounded-2xl border border-white/10 bg-[#020817] px-4 inter-500 text-[14px] text-white outline-none placeholder:text-[#64748b] focus:border-[#0f7cff]/60">
+                    </div>
+
+                    <div>
+                        <label class="inter-700 mb-2 block text-[13px] text-white">Status</label>
+                        <select
+                            class="h-12 w-full rounded-2xl border border-white/10 bg-[#020817] px-4 inter-500 text-[14px] text-white outline-none focus:border-[#0f7cff]/60">
+                            <option>Active</option>
+                            <option>Kutilmoqda</option>
+                            <option>Tugagan</option>
+                        </select>
+                    </div>
+
+                    <div class="col-span-2 max-[700px]:col-span-1">
+                        <label class="inter-700 mb-2 block text-[13px] text-white">O‘yin rasmi</label>
+                        <input type="file"
+                            class="w-full rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 inter-500 text-[14px] text-[#94a3b8] outline-none file:mr-4 file:rounded-xl file:border-0 file:bg-[#0f7cff] file:px-4 file:py-2 file:inter-700 file:text-white">
+                    </div>
+
+                    <div class="col-span-2 max-[700px]:col-span-1">
+                        <label class="inter-700 mb-2 block text-[13px] text-white">O‘yin haqida</label>
+                        <textarea rows="4" placeholder="Qisqa ma’lumot yozing..."
+                            class="w-full resize-none rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 inter-500 text-[14px] text-white outline-none placeholder:text-[#64748b] focus:border-[#0f7cff]/60"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex items-center justify-end gap-3 max-[520px]:flex-col">
+                    <button type="button" id="cancelCreateGameModal"
+                        class="inline-flex h-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-5 inter-700 text-[14px] text-white transition hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400 max-[520px]:w-full">
+                        Bekor qilish
+                    </button>
+
+                    <button type="submit"
+                        class="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 inter-700 text-[14px] text-white shadow-[0_0_28px_rgba(15,124,255,0.35)] transition hover:bg-[#2f8cff] max-[520px]:w-full">
+                        <i class="fa-solid fa-check"></i>
+                        Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOpen = document.getElementById('sidebarOpen');
+        const sidebarClose = document.getElementById('sidebarClose');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function openSidebar() {
+            sidebar.classList.remove('max-[900px]:-translate-x-full');
+            sidebarOverlay.classList.remove('max-[900px]:opacity-0', 'max-[900px]:pointer-events-none');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('max-[900px]:-translate-x-full');
+            sidebarOverlay.classList.add('max-[900px]:opacity-0', 'max-[900px]:pointer-events-none');
+        }
+
+        sidebarOpen.addEventListener('click', openSidebar);
+        sidebarClose.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        const createGameModal = document.getElementById('createGameModal');
+        const createGameModalBox = document.getElementById('createGameModalBox');
+
+        const openCreateGameModal = document.getElementById('openCreateGameModal');
+        const openCreateGameModalHero = document.getElementById('openCreateGameModalHero');
+
+        const closeCreateGameModal = document.getElementById('closeCreateGameModal');
+        const cancelCreateGameModal = document.getElementById('cancelCreateGameModal');
+
+        function openCreateModal() {
+            createGameModal.classList.remove('opacity-0', 'pointer-events-none');
+            createGameModalBox.classList.remove('scale-95');
+            createGameModalBox.classList.add('scale-100');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeCreateModal() {
+            createGameModal.classList.add('opacity-0', 'pointer-events-none');
+            createGameModalBox.classList.add('scale-95');
+            createGameModalBox.classList.remove('scale-100');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        openCreateGameModal.addEventListener('click', openCreateModal);
+        openCreateGameModalHero.addEventListener('click', openCreateModal);
+        closeCreateGameModal.addEventListener('click', closeCreateModal);
+        cancelCreateGameModal.addEventListener('click', closeCreateModal);
+
+        createGameModal.addEventListener('click', function (event) {
+            if (event.target === createGameModal) {
+                closeCreateModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeCreateModal();
+                closeSidebar();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

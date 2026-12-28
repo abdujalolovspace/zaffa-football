@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAFFA Football | Players</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-[#020817] text-white">
+
+    <div class="min-h-screen bg-[#020817]">
+
+        <!-- SIDEBAR OVERLAY -->
+        <div id="sidebarOverlay"
+            class="fixed inset-0 z-[80] hidden bg-black/60 backdrop-blur-sm max-[900px]:block max-[900px]:opacity-0 max-[900px]:pointer-events-none transition-all duration-300">
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar"
+            class="fixed left-0 top-0 z-[90] h-screen w-[280px] border-r border-white/10 bg-[#050d19] px-4 py-5 transition-all duration-300 max-[900px]:-translate-x-full">
+
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f7cff] text-white shadow-[0_0_28px_rgba(15,124,255,0.45)]">
+                        <i class="fa-solid fa-futbol text-[20px]"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="exo-700 text-[20px] leading-none uppercase tracking-[1px]">ZAFFA</h1>
+                        <p class="inter-700 mt-1 text-[11px] uppercase tracking-[1.6px] text-[#60a5fa]">
+                            Football Admin
+                        </p>
+                    </div>
+                </a>
+
+                <button id="sidebarClose"
+                    class="hidden h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white max-[900px]:flex">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="mt-6 rounded-3xl border border-white/10 bg-[#07111f] p-4">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0f7cff]/15 text-[#60a5fa]">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="inter-700 text-[14px]">Admin</h3>
+                        <p class="inter-400 mt-0.5 text-[12px] text-[#94a3b8]">Boshqaruvchi</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="mt-6 space-y-2">
+                <a href="./dashboard.html"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-chart-pie w-5 text-[#60a5fa]"></i>
+                    Dashboard
+                </a>
+
+                <a href="./games.html"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-calendar-days w-5 text-[#60a5fa]"></i>
+                    O‘yinlar
+                </a>
+
+                <a href="./players.html"
+                    class="flex items-center gap-3 rounded-2xl bg-[#0f7cff] px-4 py-3 inter-700 text-[14px] text-white shadow-[0_0_24px_rgba(15,124,255,0.35)]">
+                    <i class="fa-solid fa-users w-5"></i>
+                    Futbolchilar
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-chart-line w-5 text-[#60a5fa]"></i>
+                    Statistika
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN -->
+        <div class="pl-[280px] max-[900px]:pl-0">
+
+            <!-- TOPBAR -->
+            <header class="sticky top-0 z-[60] border-b border-white/10 bg-[#020817]/80 backdrop-blur-xl">
+                <div class="flex min-h-[78px] items-center justify-between gap-4 px-6 max-[700px]:px-4">
+
+                    <div class="flex items-center gap-4">
+                        <button id="sidebarOpen"
+                            class="hidden h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-[#07111f] text-white max-[900px]:flex">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                        <div>
+                            <p class="inter-600 text-[12px] uppercase tracking-[1.6px] text-[#60a5fa]">
+                                Futbolchilar
+                            </p>
+                            <h2 class="exo-700 mt-1 text-[22px] uppercase max-[600px]:text-[18px]">
+                                Players boshqaruvi
+                            </h2>
+                        </div>
+                    </div>
+
+                    <button id="openAddPlayerBtn"
+                        class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 py-3 inter-700 text-[14px] text-white shadow-[0_0_28px_rgba(15,124,255,0.35)] transition hover:bg-[#2f8cff] max-[600px]:px-4">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span class="max-[600px]:hidden">Futbolchi qo‘shish</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <main class="px-6 py-7 max-[700px]:px-4">
+
+                <!-- PAGE HEADER -->
+                <section
+                    class="relative overflow-hidden rounded-[32px] border border-white/10 bg-[#07111f] p-7 shadow-[0_0_45px_rgba(15,124,255,0.10)] max-[700px]:p-5">
+
+                    <div class="absolute right-[-120px] top-[-120px] h-[260px] w-[260px] rounded-full bg-[#0f7cff]/20 blur-[70px]"></div>
+                    <div class="absolute bottom-[-120px] left-[-120px] h-[260px] w-[260px] rounded-full bg-emerald-500/10 blur-[70px]"></div>
+
+                    <div class="relative flex items-end justify-between gap-6 max-[900px]:flex-col max-[900px]:items-start">
+                        <div>
+                            <span
+                                class="rounded-full border border-[#0f7cff]/30 bg-[#0f7cff]/10 px-4 py-2 inter-700 text-[12px] text-[#60a5fa]">
+                                ZAFFA Football Admin
+                            </span>
+
+                            <h1 class="exo-700 mt-5 text-[38px] uppercase leading-tight max-[700px]:text-[28px]">
+                                Futbolchilar ro‘yxati
+                            </h1>
+
+                            <p class="inter-400 mt-3 max-w-[760px] text-[14px] leading-[1.8] text-[#cbd5e1]">
+                                Bu sahifada futbolchilarni qo‘shish, tahrirlash va o‘chirish mumkin.
+                                Keyinchalik shu futbolchilarni o‘yin registratsiyasi va jamoalarga bo‘lishda ishlatish mumkin.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 max-[500px]:w-full">
+                            <div class="rounded-2xl border border-white/10 bg-[#020817] p-4 min-w-[150px]">
+                                <p class="inter-500 text-[12px] text-[#64748b]">Umumiy</p>
+                                <h3 id="playersCount" class="exo-700 mt-1 text-[28px] text-white">0</h3>
+                            </div>
+
+                            <div class="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 min-w-[150px]">
+                                <p class="inter-500 text-[12px] text-emerald-300">Active</p>
+                                <h3 id="activePlayersCount" class="exo-700 mt-1 text-[28px] text-emerald-300">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PLAYERS TABLE -->
+                <section class="mt-6 rounded-3xl border border-white/10 bg-[#07111f] p-6 max-[700px]:p-5">
+                    <div class="flex items-center justify-between gap-4 max-[800px]:flex-col max-[800px]:items-start">
+                        <div>
+                            <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-[#0f7cff]">
+                                Barcha futbolchilar
+                            </p>
+                            <h2 class="exo-700 mt-2 text-[24px] uppercase">
+                                Players table
+                            </h2>
+                        </div>
+
+                        <div class="relative w-[320px] max-[800px]:w-full">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#64748b]"></i>
+                            <input id="searchInput" type="text" placeholder="Qidirish..."
+                                class="w-full rounded-2xl border border-white/10 bg-[#020817] py-3 pl-11 pr-4 inter-500 text-[14px] text-white outline-none transition placeholder:text-[#475569] focus:border-[#0f7cff]/60 focus:ring-4 focus:ring-[#0f7cff]/10">
+                        </div>
+                    </div>
+
+                    <div class="mt-6 overflow-x-auto">
+                        <table class="w-full min-w-[850px] border-collapse">
+                            <thead>
+                                <tr class="border-b border-white/10 text-left">
+                                    <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">#</th>
+                                    <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Futbolchi</th>
+                                    <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Telefon</th>
+                                    <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Status</th>
+                                    <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Qo‘shilgan vaqt</th>
+                                    <th class="py-4 pr-4 text-right inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="playersTableBody"></tbody>
+                        </table>
+
+                        <div id="emptyPlayersState"
+                            class="hidden rounded-3xl border border-white/10 bg-[#020817] px-5 py-12 text-center">
+                            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0f7cff]/10 text-[#60a5fa]">
+                                <i class="fa-solid fa-users text-[24px]"></i>
+                            </div>
+
+                            <h3 class="exo-700 mt-4 text-[22px] uppercase text-white">
+                                Hali futbolchi yo‘q
+                            </h3>
+
+                            <p class="inter-400 mt-2 text-[14px] text-[#94a3b8]">
+                                Yuqoridagi tugma orqali birinchi futbolchini qo‘shing.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ADD PLAYER MODAL -->
+    <div id="addModal"
+        class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
+        <div id="addModalBox"
+            class="w-full max-w-[560px] scale-95 rounded-[30px] border border-white/10 bg-[#07111f] p-6 opacity-0 shadow-[0_0_60px_rgba(15,124,255,0.18)] transition-all duration-300">
+
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-[#0f7cff]">
+                        New player
+                    </p>
+                    <h2 class="exo-700 mt-2 text-[24px] uppercase text-white">
+                        Futbolchi qo‘shish
+                    </h2>
+                    <p class="inter-400 mt-2 text-[14px] text-[#94a3b8]">
+                        Yangi futbolchini ro‘yxatga qo‘shish uchun ma’lumotlarni kiriting.
+                    </p>
+                </div>
+
+                <button id="closeAddModalBtn"
+                    class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition hover:bg-red-500/10 hover:text-red-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="addPlayerForm" class="mt-6 space-y-4">
+                <div>
+                    <label class="inter-700 mb-2 block text-[13px] text-[#cbd5e1]">
+                        Ism
+                    </label>
+                    <input id="firstNameInput" type="text" placeholder="Masalan: Azizbek"
+                        class="w-full rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 inter-500 text-[14px] text-white outline-none transition placeholder:text-[#475569] focus:border-[#0f7cff]/60 focus:ring-4 focus:ring-[#0f7cff]/10">
+                </div>
+
+                <div>
+                    <label class="inter-700 mb-2 block text-[13px] text-[#cbd5e1]">
+                        Familiya
+                    </label>
+                    <input id="lastNameInput" type="text" placeholder="Masalan: Karimov"
+                        class="w-full rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 inter-500 text-[14px] text-white outline-none transition placeholder:text-[#475569] focus:border-[#0f7cff]/60 focus:ring-4 focus:ring-[#0f7cff]/10">
+                </div>
+
+                <div>
+                    <label class="inter-700 mb-2 block text-[13px] text-[#cbd5e1]">
+                        Telefon raqam
+                    </label>
+                    <input id="phoneInput" type="text" placeholder="+998 90 123 45 67"
+                        class="w-full rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 inter-500 text-[14px] text-white outline-none transition placeholder:text-[#475569] focus:border-[#0f7cff]/60 focus:ring-4 focus:ring-[#0f7cff]/10">
+                </div>
+
+                <p id="formError"
+                    class="hidden rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 inter-600 text-[13px] text-red-300">
+                </p>
+
+                <p id="formSuccess"
+                    class="hidden rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 inter-600 text-[13px] text-emerald-300">
+                </p>
+
+                <div class="flex gap-3 pt-2 max-[500px]:flex-col">
+                    <button type="button" id="cancelAddBtn"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 inter-700 text-[14px] text-white transition hover:bg-white/10">
+                        Bekor qilish
+                    </button>
+
+                    <button type="submit"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 py-3 inter-700 text-[14px] text-white shadow-[0_0_28px_rgba(15,124,255,0.35)] transition hover:bg-[#2f8cff]">
+                        <i class="fa-solid fa-plus"></i>
+                        Qo‘shish
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT PLAYER MODAL -->
+    <div id="editModal"
+        class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
+        <div id="editModalBox"
+            class="w-full max-w-[560px] scale-95 rounded-[30px] border border-white/10 bg-[#07111f] p-6 opacity-0 shadow-[0_0_60px_rgba(15,124,255,0.18)] transition-all duration-300">
+
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-[#0f7cff]">
+                        Update player
+                    </p>
+                    <h2 class="exo-700 mt-2 text-[24px] uppercase text-white">
+                        Futbolchini tahrirlash
+                    </h2>
+                </div>
+
+                <button id="closeEditModalBtn"
+                    class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition hover:bg-red-500/10 hover:text-red-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="editPlayerForm" class="mt-6 space-y-4">
+                <input id="editPlayerId" type="hidden">
+
+                <div>
+                    <label class="inter-700 mb-2 block text-[13px] text-[#cbd5e1]">
+                        Ism
+                    </label>
+                    <input id="editFirstNameInput" type="text"
+                        class="w-full rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 inter-500 text-[14px] text-white outline-none transition placeholder:text-[#475569] focus:border-[#0f7cff]/60 focus:ring-4 focus:ring-[#0f7cff]/10">
+                </div>
+
+                <div>
+                    <label class="inter-700 mb-2 block text-[13px] text-[#cbd5e1]">
+                        Familiya
+                    </label>
+                    <input id="editLastNameInput" type="text"
+                        class="w-full rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 inter-500 text-[14px] text-white outline-none transition placeholder:text-[#475569] focus:border-[#0f7cff]/60 focus:ring-4 focus:ring-[#0f7cff]/10">
+                </div>
+
+                <div>
+                    <label class="inter-700 mb-2 block text-[13px] text-[#cbd5e1]">
+                        Telefon raqam
+                    </label>
+                    <input id="editPhoneInput" type="text"
+                        class="w-full rounded-2xl border border-white/10 bg-[#020817] px-4 py-3 inter-500 text-[14px] text-white outline-none transition placeholder:text-[#475569] focus:border-[#0f7cff]/60 focus:ring-4 focus:ring-[#0f7cff]/10">
+                </div>
+
+                <p id="editFormError"
+                    class="hidden rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 inter-600 text-[13px] text-red-300">
+                </p>
+
+                <div class="flex gap-3 pt-2 max-[500px]:flex-col">
+                    <button type="button" id="cancelEditBtn"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 inter-700 text-[14px] text-white transition hover:bg-white/10">
+                        Bekor qilish
+                    </button>
+
+                    <button type="submit"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 py-3 inter-700 text-[14px] text-white shadow-[0_0_28px_rgba(15,124,255,0.35)] transition hover:bg-[#2f8cff]">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOpen = document.getElementById('sidebarOpen');
+        const sidebarClose = document.getElementById('sidebarClose');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function openSidebar() {
+            sidebar.classList.remove('max-[900px]:-translate-x-full');
+            sidebarOverlay.classList.remove('max-[900px]:opacity-0', 'max-[900px]:pointer-events-none');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('max-[900px]:-translate-x-full');
+            sidebarOverlay.classList.add('max-[900px]:opacity-0', 'max-[900px]:pointer-events-none');
+        }
+
+        sidebarOpen.addEventListener('click', openSidebar);
+        sidebarClose.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        const storageKey = 'zaffa_football_players';
+
+        let players = JSON.parse(localStorage.getItem(storageKey)) || [
+            {
+                id: 1,
+                firstName: 'Azizbek',
+                lastName: 'Karimov',
+                phone: '+998 90 123 45 67',
+                createdAt: '29.05.2026 12:30',
+                status: 'active'
+            },
+            {
+                id: 2,
+                firstName: 'Javohir',
+                lastName: 'Aliyev',
+                phone: '+998 91 555 22 11',
+                createdAt: '29.05.2026 12:35',
+                status: 'active'
+            }
+        ];
+
+        const openAddPlayerBtn = document.getElementById('openAddPlayerBtn');
+
+        const addModal = document.getElementById('addModal');
+        const addModalBox = document.getElementById('addModalBox');
+        const closeAddModalBtn = document.getElementById('closeAddModalBtn');
+        const cancelAddBtn = document.getElementById('cancelAddBtn');
+
+        const addPlayerForm = document.getElementById('addPlayerForm');
+        const firstNameInput = document.getElementById('firstNameInput');
+        const lastNameInput = document.getElementById('lastNameInput');
+        const phoneInput = document.getElementById('phoneInput');
+        const formError = document.getElementById('formError');
+        const formSuccess = document.getElementById('formSuccess');
+
+        const editModal = document.getElementById('editModal');
+        const editModalBox = document.getElementById('editModalBox');
+        const closeEditModalBtn = document.getElementById('closeEditModalBtn');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+
+        const editPlayerForm = document.getElementById('editPlayerForm');
+        const editPlayerId = document.getElementById('editPlayerId');
+        const editFirstNameInput = document.getElementById('editFirstNameInput');
+        const editLastNameInput = document.getElementById('editLastNameInput');
+        const editPhoneInput = document.getElementById('editPhoneInput');
+        const editFormError = document.getElementById('editFormError');
+
+        const playersTableBody = document.getElementById('playersTableBody');
+        const playersCount = document.getElementById('playersCount');
+        const activePlayersCount = document.getElementById('activePlayersCount');
+        const emptyPlayersState = document.getElementById('emptyPlayersState');
+        const searchInput = document.getElementById('searchInput');
+
+        function savePlayers() {
+            localStorage.setItem(storageKey, JSON.stringify(players));
+        }
+
+        function getCurrentDateTime() {
+            const now = new Date();
+
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+
+            return `${day}.${month}.${year} ${hours}:${minutes}`;
+        }
+
+        function showMessage(element, message) {
+            element.textContent = message;
+            element.classList.remove('hidden');
+
+            setTimeout(() => {
+                element.classList.add('hidden');
+            }, 2500);
+        }
+
+        function validatePlayer(firstName, lastName, phone) {
+            if (!firstName.trim()) {
+                return 'Ism kiritilishi kerak.';
+            }
+
+            if (!lastName.trim()) {
+                return 'Familiya kiritilishi kerak.';
+            }
+
+            if (!phone.trim()) {
+                return 'Telefon raqam kiritilishi kerak.';
+            }
+
+            if (phone.trim().length < 9) {
+                return 'Telefon raqam juda qisqa.';
+            }
+
+            return null;
+        }
+
+        function openAddModal() {
+            formError.classList.add('hidden');
+            formSuccess.classList.add('hidden');
+
+            addModal.classList.remove('hidden');
+            addModal.classList.add('flex');
+
+            setTimeout(() => {
+                addModalBox.classList.remove('scale-95', 'opacity-0');
+                addModalBox.classList.add('scale-100', 'opacity-100');
+                firstNameInput.focus();
+            }, 20);
+        }
+
+        function closeAddModal() {
+            addModalBox.classList.add('scale-95', 'opacity-0');
+            addModalBox.classList.remove('scale-100', 'opacity-100');
+
+            setTimeout(() => {
+                addModal.classList.add('hidden');
+                addModal.classList.remove('flex');
+                addPlayerForm.reset();
+                formError.classList.add('hidden');
+                formSuccess.classList.add('hidden');
+            }, 250);
+        }
+
+        function openEditModal(playerId) {
+            const player = players.find(player => player.id === playerId);
+
+            if (!player) {
+                return;
+            }
+
+            editPlayerId.value = player.id;
+            editFirstNameInput.value = player.firstName;
+            editLastNameInput.value = player.lastName;
+            editPhoneInput.value = player.phone;
+
+            editFormError.classList.add('hidden');
+
+            editModal.classList.remove('hidden');
+            editModal.classList.add('flex');
+
+            setTimeout(() => {
+                editModalBox.classList.remove('scale-95', 'opacity-0');
+                editModalBox.classList.add('scale-100', 'opacity-100');
+                editFirstNameInput.focus();
+            }, 20);
+        }
+
+        function closeEditModal() {
+            editModalBox.classList.add('scale-95', 'opacity-0');
+            editModalBox.classList.remove('scale-100', 'opacity-100');
+
+            setTimeout(() => {
+                editModal.classList.add('hidden');
+                editModal.classList.remove('flex');
+                editFormError.classList.add('hidden');
+            }, 250);
+        }
+
+        function renderPlayers() {
+            const searchValue = searchInput.value.toLowerCase().trim();
+
+            const filteredPlayers = players.filter(player => {
+                const fullName = `${player.firstName} ${player.lastName}`.toLowerCase();
+                const phone = player.phone.toLowerCase();
+
+                return fullName.includes(searchValue) || phone.includes(searchValue);
+            });
+
+            playersTableBody.innerHTML = '';
+
+            filteredPlayers.forEach((player, index) => {
+                playersTableBody.innerHTML += `
+                    <tr class="border-b border-white/5 transition hover:bg-white/[0.03]">
+                        <td class="py-4 pr-4 inter-700 text-[14px] text-[#60a5fa]">
+                            ${index + 1}
+                        </td>
+
+                        <td class="py-4 pr-4">
+                            <div class="flex items-center gap-3">
+                                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0f7cff]/10 text-[#60a5fa]">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+
+                                <div>
+                                    <h3 class="inter-700 text-[14px] text-white">
+                                        ${player.firstName} ${player.lastName}
+                                    </h3>
+                                    <p class="inter-400 mt-0.5 text-[12px] text-[#64748b]">
+                                        Player ID: ${player.id}
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="py-4 pr-4 inter-500 text-[14px] text-[#94a3b8]">
+                            ${player.phone}
+                        </td>
+
+                        <td class="py-4 pr-4">
+                            <span class="rounded-full bg-emerald-500/10 px-3 py-1 inter-700 text-[12px] text-emerald-400">
+                                Active
+                            </span>
+                        </td>
+
+                        <td class="py-4 pr-4 inter-500 text-[14px] text-[#94a3b8]">
+                            ${player.createdAt}
+                        </td>
+
+                        <td class="py-4 pr-4">
+                            <div class="flex justify-end gap-2">
+                                <button onclick="openEditModal(${player.id})"
+                                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500/10 px-3 py-2 inter-700 text-[12px] text-amber-300 transition hover:bg-amber-500/20">
+                                    <i class="fa-solid fa-pen"></i>
+                                    Update
+                                </button>
+
+                                <button onclick="deletePlayer(${player.id})"
+                                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-red-500/10 px-3 py-2 inter-700 text-[12px] text-red-300 transition hover:bg-red-500/20">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            playersCount.textContent = players.length;
+            activePlayersCount.textContent = players.length;
+
+            emptyPlayersState.classList.toggle('hidden', filteredPlayers.length !== 0);
+        }
+
+        function addPlayer(event) {
+            event.preventDefault();
+
+            const firstName = firstNameInput.value.trim();
+            const lastName = lastNameInput.value.trim();
+            const phone = phoneInput.value.trim();
+
+            const error = validatePlayer(firstName, lastName, phone);
+
+            if (error) {
+                showMessage(formError, error);
+                return;
+            }
+
+            const newPlayer = {
+                id: Date.now(),
+                firstName: firstName,
+                lastName: lastName,
+                phone: phone,
+                createdAt: getCurrentDateTime(),
+                status: 'active'
+            };
+
+            players.unshift(newPlayer);
+            savePlayers();
+            renderPlayers();
+
+            addPlayerForm.reset();
+            showMessage(formSuccess, 'Futbolchi muvaffaqiyatli qo‘shildi.');
+
+            setTimeout(() => {
+                closeAddModal();
+            }, 700);
+        }
+
+        function updatePlayer(event) {
+            event.preventDefault();
+
+            const playerId = Number(editPlayerId.value);
+            const firstName = editFirstNameInput.value.trim();
+            const lastName = editLastNameInput.value.trim();
+            const phone = editPhoneInput.value.trim();
+
+            const error = validatePlayer(firstName, lastName, phone);
+
+            if (error) {
+                editFormError.textContent = error;
+                editFormError.classList.remove('hidden');
+                return;
+            }
+
+            players = players.map(player => {
+                if (player.id === playerId) {
+                    return {
+                        ...player,
+                        firstName: firstName,
+                        lastName: lastName,
+                        phone: phone
+                    };
+                }
+
+                return player;
+            });
+
+            savePlayers();
+            renderPlayers();
+            closeEditModal();
+        }
+
+        function deletePlayer(playerId) {
+            const confirmDelete = confirm('Rostdan ham bu futbolchini o‘chirmoqchimisiz?');
+
+            if (!confirmDelete) {
+                return;
+            }
+
+            players = players.filter(player => player.id !== playerId);
+            savePlayers();
+            renderPlayers();
+        }
+
+        openAddPlayerBtn.addEventListener('click', openAddModal);
+        closeAddModalBtn.addEventListener('click', closeAddModal);
+        cancelAddBtn.addEventListener('click', closeAddModal);
+
+        closeEditModalBtn.addEventListener('click', closeEditModal);
+        cancelEditBtn.addEventListener('click', closeEditModal);
+
+        addPlayerForm.addEventListener('submit', addPlayer);
+        editPlayerForm.addEventListener('submit', updatePlayer);
+
+        searchInput.addEventListener('input', renderPlayers);
+
+        addModal.addEventListener('click', function (event) {
+            if (event.target === addModal) {
+                closeAddModal();
+            }
+        });
+
+        editModal.addEventListener('click', function (event) {
+            if (event.target === editModal) {
+                closeEditModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeSidebar();
+                closeAddModal();
+                closeEditModal();
+            }
+        });
+
+        savePlayers();
+        renderPlayers();
+    </script>
+
+</body>
+
+</html>

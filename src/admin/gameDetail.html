@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAFFA Football | Game Detail</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-[#020817] text-white">
+
+    <div class="min-h-screen bg-[#020817]">
+
+        <!-- SIDEBAR OVERLAY -->
+        <div id="sidebarOverlay"
+            class="fixed inset-0 z-[80] hidden bg-black/60 backdrop-blur-sm max-[900px]:block max-[900px]:opacity-0 max-[900px]:pointer-events-none transition-all duration-300">
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar"
+            class="fixed left-0 top-0 z-[90] h-screen w-[280px] border-r border-white/10 bg-[#050d19] px-4 py-5 transition-all duration-300 max-[900px]:-translate-x-full">
+
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f7cff] text-white shadow-[0_0_28px_rgba(15,124,255,0.45)]">
+                        <i class="fa-solid fa-futbol text-[20px]"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="exo-700 text-[20px] leading-none uppercase tracking-[1px]">ZAFFA</h1>
+                        <p class="inter-700 mt-1 text-[11px] uppercase tracking-[1.6px] text-[#60a5fa]">
+                            Football Admin
+                        </p>
+                    </div>
+                </a>
+
+                <button id="sidebarClose"
+                    class="hidden h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white max-[900px]:flex">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="mt-6 rounded-3xl border border-white/10 bg-[#07111f] p-4">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0f7cff]/15 text-[#60a5fa]">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="inter-700 text-[14px]">Admin</h3>
+                        <p class="inter-400 mt-0.5 text-[12px] text-[#94a3b8]">Boshqaruvchi</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="mt-6 space-y-2">
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-chart-pie w-5 text-[#60a5fa]"></i>
+                    Dashboard
+                </a>
+
+                <a href="./games.html"
+                    class="flex items-center gap-3 rounded-2xl bg-[#0f7cff] px-4 py-3 inter-700 text-[14px] text-white shadow-[0_0_24px_rgba(15,124,255,0.35)]">
+                    <i class="fa-solid fa-calendar-days w-5"></i>
+                    O‘yinlar
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-users w-5 text-[#60a5fa]"></i>
+                    Futbolchilar
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-chart-line w-5 text-[#60a5fa]"></i>
+                    Statistika
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN -->
+        <div class="pl-[280px] max-[900px]:pl-0">
+
+            <!-- TOPBAR -->
+            <header class="sticky top-0 z-[60] border-b border-white/10 bg-[#020817]/80 backdrop-blur-xl">
+                <div class="flex min-h-[78px] items-center justify-between gap-4 px-6 max-[700px]:px-4">
+
+                    <div class="flex items-center gap-4">
+                        <button id="sidebarOpen"
+                            class="hidden h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-[#07111f] text-white max-[900px]:flex">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                        <div>
+                            <p class="inter-600 text-[12px] uppercase tracking-[1.6px] text-[#60a5fa]">
+                                O‘yin haqida
+                            </p>
+                            <h2 class="exo-700 mt-1 text-[22px] uppercase max-[600px]:text-[18px]">
+                                Yakshanba futbol o‘yini
+                            </h2>
+                        </div>
+                    </div>
+
+                    <a href="./games.html"
+                        class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 inter-700 text-[14px] text-white transition hover:border-[#0f7cff]/50 hover:bg-[#0f7cff]/10 max-[600px]:px-4">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span class="max-[600px]:hidden">Orqaga</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <main class="px-6 py-7 max-[700px]:px-4">
+
+                <!-- HERO DETAIL -->
+                <section
+                    class="relative overflow-hidden rounded-[32px] border border-white/10 bg-[#07111f] shadow-[0_0_45px_rgba(15,124,255,0.10)]">
+
+                    <div class="relative h-[300px] overflow-hidden max-[700px]:h-[240px]">
+                        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80"
+                            class="h-full w-full object-cover opacity-65" alt="">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#07111f] via-[#07111f]/40 to-transparent"></div>
+
+                        <div class="absolute bottom-0 left-0 right-0 p-7 max-[700px]:p-5">
+                            <div class="flex items-end justify-between gap-5 max-[850px]:flex-col max-[850px]:items-start">
+                                <div>
+                                    <span
+                                        class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 inter-700 text-[12px] text-emerald-400 backdrop-blur-md">
+                                        Active
+                                    </span>
+
+                                    <h1 class="exo-700 mt-4 text-[38px] uppercase leading-tight max-[700px]:text-[28px]">
+                                        Yakshanba futbol o‘yini
+                                    </h1>
+
+                                    <p class="inter-400 mt-3 max-w-[720px] text-[14px] leading-[1.8] text-[#cbd5e1]">
+                                        Bu sahifada bitta o‘yinga tegishli barcha ma’lumotlar: futbolchilar, gollar,
+                                        assistlar, seyflar va umumiy statistika ko‘rsatiladi.
+                                    </p>
+                                </div>
+
+                                <div class="flex flex-wrap gap-3">
+                                    <button
+                                        class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 py-3 inter-700 text-[14px] text-white shadow-[0_0_28px_rgba(15,124,255,0.35)] transition hover:bg-[#2f8cff]">
+                                        <i class="fa-solid fa-pen"></i>
+                                        Tahrirlash
+                                    </button>
+
+                                    <button
+                                        class="inline-flex items-center justify-center gap-2 rounded-2xl border border-red-500/20 bg-red-500/10 px-5 py-3 inter-700 text-[14px] text-red-400 transition hover:bg-red-500/15">
+                                        <i class="fa-solid fa-trash"></i>
+                                        O‘chirish
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- INFO CARDS -->
+                <section class="mt-6 grid grid-cols-4 gap-4 max-[1200px]:grid-cols-2 max-[620px]:grid-cols-1">
+                    <div class="rounded-3xl border border-white/10 bg-[#07111f] p-5">
+                        <p class="inter-500 text-[13px] text-[#94a3b8]">Sana</p>
+                        <h3 class="exo-700 mt-2 text-[26px]">26.05</h3>
+                        <p class="inter-500 mt-1 text-[13px] text-[#64748b]">2026</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-[#07111f] p-5">
+                        <p class="inter-500 text-[13px] text-[#94a3b8]">Vaqt</p>
+                        <h3 class="exo-700 mt-2 text-[26px]">19:00</h3>
+                        <p class="inter-500 mt-1 text-[13px] text-[#64748b]">Boshlanish vaqti</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-[#07111f] p-5">
+                        <p class="inter-500 text-[13px] text-[#94a3b8]">Joy</p>
+                        <h3 class="exo-700 mt-2 text-[26px]">ZAFFA</h3>
+                        <p class="inter-500 mt-1 text-[13px] text-[#64748b]">Arena</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-[#07111f] p-5">
+                        <p class="inter-500 text-[13px] text-[#94a3b8]">Futbolchilar</p>
+                        <h3 class="exo-700 mt-2 text-[26px]">18 / 22</h3>
+                        <p class="inter-500 mt-1 text-[13px] text-[#64748b]">Ro‘yxatdan o‘tgan</p>
+                    </div>
+                </section>
+
+                <!-- STATISTICS -->
+                <section class="mt-6 grid grid-cols-4 gap-4 max-[1200px]:grid-cols-2 max-[620px]:grid-cols-1">
+                    <div class="rounded-3xl border border-white/10 bg-[#07111f] p-5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="inter-500 text-[13px] text-[#94a3b8]">Gollar</p>
+                                <h3 class="exo-700 mt-2 text-[34px]">14</h3>
+                            </div>
+
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f7cff]/15 text-[#60a5fa]">
+                                <i class="fa-solid fa-futbol text-[20px]"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-[#07111f] p-5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="inter-500 text-[13px] text-[#94a3b8]">Assistlar</p>
+                                <h3 class="exo-700 mt-2 text-[34px]">9</h3>
+                            </div>
+
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400">
+                                <i class="fa-solid fa-handshake text-[20px]"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-[#07111f] p-5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="inter-500 text-[13px] text-[#94a3b8]">Seyflar</p>
+                                <h3 class="exo-700 mt-2 text-[34px]">6</h3>
+                            </div>
+
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-400">
+                                <i class="fa-solid fa-shield-halved text-[20px]"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl border border-white/10 bg-[#07111f] p-5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="inter-500 text-[13px] text-[#94a3b8]">Jarimalar</p>
+                                <h3 class="exo-700 mt-2 text-[34px]">3</h3>
+                            </div>
+
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-500/10 text-red-400">
+                                <i class="fa-solid fa-triangle-exclamation text-[20px]"></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+<!-- TEAM CONTROL SECTION -->
+<section class="mt-6 grid grid-cols-[1fr_420px] gap-5 max-[1300px]:grid-cols-1">
+
+    <!-- REGISTERED PLAYERS -->
+    <div class="rounded-3xl border border-white/10 bg-[#07111f] p-6 max-[700px]:p-5">
+        <div class="flex items-center justify-between gap-4 max-[800px]:flex-col max-[800px]:items-start">
+            <div>
+                <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-[#0f7cff]">
+                    Ro‘yxatdan o‘tganlar
+                </p>
+                <h2 class="exo-700 mt-2 text-[24px] uppercase">
+                    Futbolchilar ro‘yxati
+                </h2>
+                <p class="inter-400 mt-2 text-[14px] text-[#94a3b8]">
+                    Har bir futbolchini Team 1 yoki Team 2 ga qo‘shishingiz mumkin.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+                <button id="randomTeamsBtn"
+                    class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 py-3 inter-700 text-[14px] text-white shadow-[0_0_28px_rgba(15,124,255,0.35)] transition hover:bg-[#2f8cff]">
+                    <i class="fa-solid fa-shuffle"></i>
+                    Random
+                </button>
+
+                <button id="resetTeamsBtn"
+                    class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 inter-700 text-[14px] text-white transition hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-300">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-3 gap-3 max-[700px]:grid-cols-1">
+            <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                <p class="inter-500 text-[12px] text-[#64748b]">Umumiy</p>
+                <h3 id="totalPlayersCount" class="exo-700 mt-1 text-[26px] text-white">0</h3>
+            </div>
+
+            <div class="rounded-2xl border border-blue-500/20 bg-blue-500/10 p-4">
+                <p class="inter-500 text-[12px] text-blue-300">Team 1</p>
+                <h3 id="teamOneCount" class="exo-700 mt-1 text-[26px] text-blue-300">0</h3>
+            </div>
+
+            <div class="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4">
+                <p class="inter-500 text-[12px] text-emerald-300">Team 2</p>
+                <h3 id="teamTwoCount" class="exo-700 mt-1 text-[26px] text-emerald-300">0</h3>
+            </div>
+        </div>
+
+        <div class="mt-6 overflow-x-auto">
+            <table class="w-full min-w-[980px] border-collapse">
+                <thead>
+                    <tr class="border-b border-white/10 text-left">
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">#</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Futbolchi</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Telefon</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Gol</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Assist</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Seyf</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="registeredPlayersBody"></tbody>
+            </table>
+
+            <div id="emptyRegisteredState"
+                class="hidden rounded-3xl border border-white/10 bg-[#020817] px-5 py-10 text-center">
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0f7cff]/10 text-[#60a5fa]">
+                    <i class="fa-solid fa-users text-[22px]"></i>
+                </div>
+                <h3 class="exo-700 mt-4 text-[20px] uppercase text-white">
+                    Hamma futbolchilar jamoaga bo‘lindi
+                </h3>
+                <p class="inter-400 mt-2 text-[14px] text-[#94a3b8]">
+                    Qayta boshlash uchun Reset tugmasini bosing.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK INFO -->
+    <aside class="space-y-5">
+        <div class="rounded-3xl border border-white/10 bg-[#07111f] p-6">
+            <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-[#0f7cff]">
+                Jamoa tuzish
+            </p>
+
+            <h2 class="exo-700 mt-2 text-[24px] uppercase">
+                Boshqaruv
+            </h2>
+
+            <div class="mt-5 space-y-3">
+                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-300">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+                        <div>
+                            <h3 class="inter-700 text-[14px] text-white">Team 1</h3>
+                            <p class="inter-400 mt-1 text-[12px] text-[#64748b]">
+                                Futbolchini birinchi komandaga qo‘shadi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-300">
+                            <i class="fa-solid fa-users-line"></i>
+                        </div>
+                        <div>
+                            <h3 class="inter-700 text-[14px] text-white">Team 2</h3>
+                            <p class="inter-400 mt-1 text-[12px] text-[#64748b]">
+                                Futbolchini ikkinchi komandaga qo‘shadi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-300">
+                            <i class="fa-solid fa-trash"></i>
+                        </div>
+                        <div>
+                            <h3 class="inter-700 text-[14px] text-white">Delete</h3>
+                            <p class="inter-400 mt-1 text-[12px] text-[#64748b]">
+                                Futbolchini ro‘yxatdan olib tashlaydi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+</section>
+
+<!-- TEAMS TABLES -->
+<section class="mt-6 grid grid-cols-2 gap-5 max-[1100px]:grid-cols-1">
+
+    <!-- TEAM 1 TABLE -->
+    <div class="rounded-3xl border border-blue-500/20 bg-[#07111f] p-6 max-[700px]:p-5">
+        <div class="flex items-center justify-between gap-4">
+            <div>
+                <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-blue-300">
+                    Birinchi komanda
+                </p>
+                <h2 class="exo-700 mt-2 text-[24px] uppercase">
+                    Team 1
+                </h2>
+            </div>
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-300">
+                <i class="fa-solid fa-people-group text-[20px]"></i>
+            </div>
+        </div>
+
+        <div class="mt-6 overflow-x-auto">
+            <table class="w-full min-w-[650px] border-collapse">
+                <thead>
+                    <tr class="border-b border-white/10 text-left">
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">#</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Futbolchi</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Telefon</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teamOneBody"></tbody>
+            </table>
+
+            <div id="emptyTeamOne"
+                class="hidden rounded-3xl border border-white/10 bg-[#020817] px-5 py-8 text-center">
+                <p class="inter-500 text-[14px] text-[#94a3b8]">
+                    Team 1 hali bo‘sh.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEAM 2 TABLE -->
+    <div class="rounded-3xl border border-emerald-500/20 bg-[#07111f] p-6 max-[700px]:p-5">
+        <div class="flex items-center justify-between gap-4">
+            <div>
+                <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-emerald-300">
+                    Ikkinchi komanda
+                </p>
+                <h2 class="exo-700 mt-2 text-[24px] uppercase">
+                    Team 2
+                </h2>
+            </div>
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-300">
+                <i class="fa-solid fa-users-line text-[20px]"></i>
+            </div>
+        </div>
+
+        <div class="mt-6 overflow-x-auto">
+            <table class="w-full min-w-[650px] border-collapse">
+                <thead>
+                    <tr class="border-b border-white/10 text-left">
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">#</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Futbolchi</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Telefon</th>
+                        <th class="py-4 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teamTwoBody"></tbody>
+            </table>
+
+            <div id="emptyTeamTwo"
+                class="hidden rounded-3xl border border-white/10 bg-[#020817] px-5 py-8 text-center">
+                <p class="inter-500 text-[14px] text-[#94a3b8]">
+                    Team 2 hali bo‘sh.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOpen = document.getElementById('sidebarOpen');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    function openSidebar() {
+        sidebar.classList.remove('max-[900px]:-translate-x-full');
+        sidebarOverlay.classList.remove('max-[900px]:opacity-0', 'max-[900px]:pointer-events-none');
+    }
+
+    function closeSidebar() {
+        sidebar.classList.add('max-[900px]:-translate-x-full');
+        sidebarOverlay.classList.add('max-[900px]:opacity-0', 'max-[900px]:pointer-events-none');
+    }
+
+    sidebarOpen.addEventListener('click', openSidebar);
+    sidebarClose.addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeSidebar();
+        }
+    });
+
+    /*
+        Hozircha data frontend ichida.
+        Laravel Blade bo‘lsa, shu massivni @foreach orqali database'dan chiqarib berasan.
+    */
+    const originalPlayers = [
+        {
+            id: 1,
+            name: 'Azizbek Karimov',
+            phone: '+998 90 123 45 67',
+            goals: 3,
+            assists: 1,
+            saves: 0
+        },
+        {
+            id: 2,
+            name: 'Javohir Aliyev',
+            phone: '+998 91 555 22 11',
+            goals: 1,
+            assists: 2,
+            saves: 0
+        },
+        {
+            id: 3,
+            name: 'Sardor Nazarov',
+            phone: '+998 99 777 88 99',
+            goals: 0,
+            assists: 0,
+            saves: 4
+        },
+        {
+            id: 4,
+            name: 'Bekzod Tursunov',
+            phone: '+998 93 444 55 66',
+            goals: 2,
+            assists: 1,
+            saves: 0
+        },
+        {
+            id: 5,
+            name: 'Muhammad Ali',
+            phone: '+998 94 888 12 34',
+            goals: 0,
+            assists: 3,
+            saves: 0
+        },
+        {
+            id: 6,
+            name: 'Shahzod Umarov',
+            phone: '+998 97 222 33 44',
+            goals: 1,
+            assists: 0,
+            saves: 2
+        }
+    ];
+
+    let registeredPlayers = [...originalPlayers];
+    let teamOnePlayers = [];
+    let teamTwoPlayers = [];
+
+    const registeredPlayersBody = document.getElementById('registeredPlayersBody');
+    const teamOneBody = document.getElementById('teamOneBody');
+    const teamTwoBody = document.getElementById('teamTwoBody');
+
+    const totalPlayersCount = document.getElementById('totalPlayersCount');
+    const teamOneCount = document.getElementById('teamOneCount');
+    const teamTwoCount = document.getElementById('teamTwoCount');
+
+    const emptyRegisteredState = document.getElementById('emptyRegisteredState');
+    const emptyTeamOne = document.getElementById('emptyTeamOne');
+    const emptyTeamTwo = document.getElementById('emptyTeamTwo');
+
+    const randomTeamsBtn = document.getElementById('randomTeamsBtn');
+    const resetTeamsBtn = document.getElementById('resetTeamsBtn');
+
+    function actionButton(label, icon, colorClass, onclick) {
+        return `
+            <button onclick="${onclick}"
+                class="inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 inter-700 text-[12px] transition ${colorClass}">
+                <i class="${icon}"></i>
+                ${label}
+            </button>
+        `;
+    }
+
+    function renderRegisteredPlayers() {
+        registeredPlayersBody.innerHTML = '';
+
+        registeredPlayers.forEach((player, index) => {
+            registeredPlayersBody.innerHTML += `
+                <tr class="border-b border-white/5 transition hover:bg-white/[0.03]">
+                    <td class="py-4 pr-4 inter-700 text-[14px] text-[#60a5fa]">${index + 1}</td>
+
+                    <td class="py-4 pr-4">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0f7cff]/10 text-[#60a5fa]">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <div>
+                                <h3 class="inter-700 text-[14px] text-white">${player.name}</h3>
+                                <p class="inter-400 mt-0.5 text-[12px] text-[#64748b]">ID: ${player.id}</p>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="py-4 pr-4 inter-500 text-[14px] text-[#94a3b8]">${player.phone}</td>
+                    <td class="py-4 pr-4 inter-700 text-[14px] text-white">${player.goals}</td>
+                    <td class="py-4 pr-4 inter-700 text-[14px] text-white">${player.assists}</td>
+                    <td class="py-4 pr-4 inter-700 text-[14px] text-white">${player.saves}</td>
+
+                    <td class="py-4 pr-4">
+                        <div class="flex flex-wrap gap-2">
+                            ${actionButton(
+                                'Team 1',
+                                'fa-solid fa-people-group',
+                                'bg-blue-500/10 text-blue-300 hover:bg-blue-500/20',
+                                `moveToTeam(${player.id}, 1)`
+                            )}
+
+                            ${actionButton(
+                                'Team 2',
+                                'fa-solid fa-users-line',
+                                'bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20',
+                                `moveToTeam(${player.id}, 2)`
+                            )}
+
+                            ${actionButton(
+                                'Delete',
+                                'fa-solid fa-trash',
+                                'bg-red-500/10 text-red-300 hover:bg-red-500/20',
+                                `deletePlayer(${player.id})`
+                            )}
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+
+        emptyRegisteredState.classList.toggle('hidden', registeredPlayers.length !== 0);
+    }
+
+    function renderTeamTable(players, tbody, teamNumber) {
+        tbody.innerHTML = '';
+
+        players.forEach((player, index) => {
+            tbody.innerHTML += `
+                <tr class="border-b border-white/5 transition hover:bg-white/[0.03]">
+                    <td class="py-4 pr-4 inter-700 text-[14px] ${teamNumber === 1 ? 'text-blue-300' : 'text-emerald-300'}">
+                        ${index + 1}
+                    </td>
+
+                    <td class="py-4 pr-4">
+                        <div>
+                            <h3 class="inter-700 text-[14px] text-white">${player.name}</h3>
+                            <p class="inter-400 mt-0.5 text-[12px] text-[#64748b]">ID: ${player.id}</p>
+                        </div>
+                    </td>
+
+                    <td class="py-4 pr-4 inter-500 text-[14px] text-[#94a3b8]">${player.phone}</td>
+
+                    <td class="py-4 pr-4">
+                        <button onclick="returnToRegistered(${player.id}, ${teamNumber})"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 inter-700 text-[12px] text-white transition hover:bg-white/10">
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                            Qaytarish
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function updateCounters() {
+        totalPlayersCount.textContent = registeredPlayers.length + teamOnePlayers.length + teamTwoPlayers.length;
+        teamOneCount.textContent = teamOnePlayers.length;
+        teamTwoCount.textContent = teamTwoPlayers.length;
+    }
+
+    function renderAll() {
+        renderRegisteredPlayers();
+        renderTeamTable(teamOnePlayers, teamOneBody, 1);
+        renderTeamTable(teamTwoPlayers, teamTwoBody, 2);
+
+        emptyTeamOne.classList.toggle('hidden', teamOnePlayers.length !== 0);
+        emptyTeamTwo.classList.toggle('hidden', teamTwoPlayers.length !== 0);
+
+        updateCounters();
+    }
+
+    function moveToTeam(playerId, teamNumber) {
+        const playerIndex = registeredPlayers.findIndex(player => player.id === playerId);
+
+        if (playerIndex === -1) {
+            return;
+        }
+
+        const player = registeredPlayers[playerIndex];
+
+        registeredPlayers.splice(playerIndex, 1);
+
+        if (teamNumber === 1) {
+            teamOnePlayers.push(player);
+        } else {
+            teamTwoPlayers.push(player);
+        }
+
+        renderAll();
+    }
+
+    function returnToRegistered(playerId, teamNumber) {
+        const sourceTeam = teamNumber === 1 ? teamOnePlayers : teamTwoPlayers;
+        const playerIndex = sourceTeam.findIndex(player => player.id === playerId);
+
+        if (playerIndex === -1) {
+            return;
+        }
+
+        const player = sourceTeam[playerIndex];
+
+        sourceTeam.splice(playerIndex, 1);
+        registeredPlayers.push(player);
+
+        renderAll();
+    }
+
+    function deletePlayer(playerId) {
+        registeredPlayers = registeredPlayers.filter(player => player.id !== playerId);
+        teamOnePlayers = teamOnePlayers.filter(player => player.id !== playerId);
+        teamTwoPlayers = teamTwoPlayers.filter(player => player.id !== playerId);
+
+        renderAll();
+    }
+
+    function shuffleArray(array) {
+        const copiedArray = [...array];
+
+        for (let i = copiedArray.length - 1; i > 0; i--) {
+            const randomIndex = Math.floor(Math.random() * (i + 1));
+            [copiedArray[i], copiedArray[randomIndex]] = [copiedArray[randomIndex], copiedArray[i]];
+        }
+
+        return copiedArray;
+    }
+
+    function randomizeTeams() {
+        const allPlayers = [
+            ...registeredPlayers,
+            ...teamOnePlayers,
+            ...teamTwoPlayers
+        ];
+
+        const shuffledPlayers = shuffleArray(allPlayers);
+
+        registeredPlayers = [];
+        teamOnePlayers = [];
+        teamTwoPlayers = [];
+
+        shuffledPlayers.forEach((player, index) => {
+            if (index % 2 === 0) {
+                teamOnePlayers.push(player);
+            } else {
+                teamTwoPlayers.push(player);
+            }
+        });
+
+        renderAll();
+    }
+
+    function resetTeams() {
+        registeredPlayers = [...originalPlayers];
+        teamOnePlayers = [];
+        teamTwoPlayers = [];
+
+        renderAll();
+    }
+
+    randomTeamsBtn.addEventListener('click', randomizeTeams);
+    resetTeamsBtn.addEventListener('click', resetTeams);
+
+    renderAll();
+</script>
+
+    
+
+</body>
+
+</html>

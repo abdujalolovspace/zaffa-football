@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaffa Football | Statistika</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- LIGHTGALLERY CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/css/lightgallery.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/css/lg-zoom.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/css/lg-thumbnail.min.css">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="overflow-x-hidden scroll-smooth bg-[#020817] text-[#eaf2ff] inter-400 selection:bg-[#0f7cff]/45 selection:text-white">
+
+    <!-- SCROLL PROGRESS -->
+    <div id="scrollProgress" class="fixed left-0 top-0 z-99 h-0.5 w-0 bg-[linear-gradient(90deg,#003b8f,#0f7cff,#38bdf8,#0f7cff,#003b8f)] shadow-[0_0_18px_rgba(15,124,255,0.75)] transition-[width] duration-75 ease-linear"></div>
+
+    <!-- HEADER -->
+    <header class="z-30 fixed top-0 left-0 w-full">
+
+        <!-- NAVBAR -->
+        <nav class="bg-[#06111f] border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+
+                <!-- LOGO -->
+                <a href="/index.html" class="flex items-center gap-4 text-white">
+                    <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl shadow-[0_0_25px_rgba(37,99,235,0.45)]">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="exo-700 text-[24px] leading-none tracking-[1px] uppercase">
+                            ZAFFA <span class="text-blue-600">FOOTBALL</span>
+                        </h1>
+
+                        <p class="inter-600 mt-1 text-[11px] tracking-[1px] uppercase text-[#a8b3c7]">
+                            Futbol platformasi
+                        </p>
+                    </div>
+                </a>
+
+                <!-- RIGHT -->
+                <div class="flex items-center gap-5">
+
+                    <!-- NAV -->
+                    <nav class="flex items-center gap-6 max-[1024px]:hidden">
+                        <a href="/index.html" class="inter-600 text-sm text-[#d5dbea] hover:text-blue-500 transition">
+                            Asosiy
+                        </a>
+
+                        <a href="static.html" class="inter-600 text-sm text-blue-500">
+                            Statistika
+                        </a>
+
+                        <a href="contact.html" class="inter-600 text-sm text-[#d5dbea] hover:text-blue-500 transition">
+                            Aloqa
+                        </a>
+
+                        <a href="gallery.html" class="inter-600 text-sm text-[#d5dbea] hover:text-blue-500 transition">
+                            Galereya
+                        </a>
+                    </nav>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="flex items-center gap-3 max-[1024px]:hidden">
+
+                        <!-- CONTACT ADMIN -->
+                        <a 
+                            href="#contact"
+                            class="inter-500 h-10 px-5 rounded-xl border-2 border-white/15 bg-[#07111f]/5 text-white text-sm flex items-center gap-2 hover:bg-[#07111f]/10 hover:border-blue-600 hover:text-blue-300 transition-all duration-300"
+                        >
+                            <i class="fa-solid fa-headset text-blue-400"></i>
+                            Admin bilan bog‘lanish
+                        </a>
+
+                        <!-- LOGIN -->
+                        <a 
+                            href="/admin"
+                            class="inter-700 h-10 px-5 rounded-xl bg-blue-600 text-white text-sm flex items-center gap-2 shadow-[0_10px_25px_rgba(37,99,235,0.35)] hover:bg-blue-700 hover:-translate-y-0.5 transition"
+                        >
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Login
+                        </a>
+
+                    </div>
+
+                    <!-- MOBILE BUTTON -->
+                    <button 
+                        id="menuBtn"
+                        class="hidden max-[1024px]:flex relative h-11 w-11 items-center justify-center rounded-2xl border border-[#0f7cff]/30 bg-[#0f7cff]/10 text-white shadow-[0_0_22px_rgba(15,124,255,0.22)] transition-all duration-300 hover:bg-[#0f7cff] hover:shadow-[0_0_30px_rgba(15,124,255,0.38)]"
+                        aria-label="Open menu"
+                    >
+                        <span class="burger-line absolute h-0.5 w-5 rounded-full bg-white transition-all duration-300 -translate-y-1.5"></span>
+                        <span class="burger-line absolute h-0.5 w-5 rounded-full bg-white transition-all duration-300"></span>
+                        <span class="burger-line absolute h-0.5 w-5 rounded-full bg-white transition-all duration-300 translate-y-1.5"></span>
+                    </button>
+
+                </div>
+
+            </div>
+        </nav>
+
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div 
+        id="mobileMenu" 
+        class="fixed left-0 right-0 top-20 z-40 mx-4 hidden translate-y-2.5 opacity-0 transition-all duration-300"
+    >
+        <div class="overflow-hidden rounded-3xl border border-[#0f7cff]/25 bg-[#06111f]/95 shadow-[0_20px_55px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+            <div class="p-3">
+                <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-3 text-white transition hover:bg-[#0f7cff]/10">
+                    <span class="inter-700 text-sm">Asosiy</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#60a5fa]"></i>
+                </a>
+
+                <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-3 text-white transition hover:bg-[#0f7cff]/10">
+                    <span class="inter-700 text-sm">Yangiliklar</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#60a5fa]"></i>
+                </a>
+
+                <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-3 text-white transition hover:bg-[#0f7cff]/10">
+                    <span class="inter-700 text-sm">Aloqa</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#60a5fa]"></i>
+                </a>
+
+                <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-3 text-white transition hover:bg-[#0f7cff]/10">
+                    <span class="inter-700 text-sm">Biz haqimizda</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#60a5fa]"></i>
+                </a>
+
+                <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-3 text-white transition hover:bg-[#0f7cff]/10">
+                    <span class="inter-700 text-sm">Natijalar</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#60a5fa]"></i>
+                </a>
+
+                <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-3 text-white transition hover:bg-[#0f7cff]/10">
+                    <span class="inter-700 text-sm">Jadval</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-[#60a5fa]"></i>
+                </a>
+
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                    <a href="#contact" class="flex h-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-center inter-800 text-sm text-white">
+                        Aloqa
+                    </a>
+
+                    <a href="/admin" class="flex h-11 items-center justify-center rounded-2xl bg-blue-600 text-center inter-800 text-sm text-white shadow-[0_0_24px_rgba(15,124,255,0.35)]">
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- STATS PAGE -->
+        <section class="relative pt-32 pb-20 overflow-hidden">
+            <!-- BACKGROUND DECOR -->
+            <div class="pointer-events-none absolute inset-0">
+                <div class="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[#0f7cff]/20 blur-[120px]"></div>
+                <div class="absolute top-60 -left-32 h-[420px] w-[420px] rounded-full bg-[#2563eb]/15 blur-[120px]"></div>
+                <div class="absolute bottom-20 -right-32 h-[420px] w-[420px] rounded-full bg-[#38bdf8]/10 blur-[120px]"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4">
+                <!-- HERO STATS HEADER -->
+                <div class="grid grid-cols-[1.05fr_0.95fr] max-[980px]:grid-cols-1 gap-5 items-stretch">
+                    <div class="relative overflow-hidden rounded-[34px] border border-[#0f7cff]/25 bg-[linear-gradient(135deg,rgba(7,17,31,0.98),rgba(4,17,31,0.92))] p-7 max-[520px]:p-5 shadow-[0_0_45px_rgba(15,124,255,0.16)]">
+                        <div class="absolute right-0 top-0 h-44 w-44 rounded-bl-full bg-[#0f7cff]/12"></div>
+                        <div class="absolute -right-12 -bottom-12 h-44 w-44 rounded-full border border-[#0f7cff]/25"></div>
+
+                        <div class="relative">
+                            <span class="inter-800 inline-flex items-center gap-2 rounded-full border border-[#0f7cff]/25 bg-[#0f7cff]/10 px-4 py-2 text-[12px] uppercase tracking-[0.18em] text-[#60a5fa]">
+                                <i class="fa-solid fa-chart-line"></i>
+                                ZAFFA Football analytics
+                            </span>
+
+                            <h2 class="exo-700 mt-6 max-w-180 text-[54px] leading-[0.95] uppercase text-white max-[760px]:text-[42px] max-[520px]:text-[34px]">
+                                O‘yinchilar <span class="text-[#0f7cff]">statistikasi</span>
+                            </h2>
+
+                            <p class="inter-500 mt-5 max-w-160 text-[15px] leading-[1.8] text-[#9fb3cf]">
+                                Bu sahifada o‘yinchilar reytingi, gollar, assistlar, seyvlar va oy/yil bo‘yicha o‘sish diagrammalari bitta joyda chiroyli ko‘rinishda beriladi.
+                            </p>
+
+                            <div class="mt-7 flex flex-wrap gap-3">
+                                <a href="#statsTable" class="inter-800 inline-flex h-12 items-center justify-center rounded-2xl bg-[#0f7cff] px-6 text-sm text-white shadow-[0_0_28px_rgba(15,124,255,0.38)] transition hover:-translate-y-0.5 hover:bg-[#006be6]">
+                                    Jadvalni ko‘rish
+                                </a>
+                                <a href="#statsCharts" class="inter-800 inline-flex h-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-6 text-sm text-white transition hover:-translate-y-0.5 hover:border-[#0f7cff]/50 hover:bg-[#0f7cff]/10">
+                                    Diagrammalar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 max-[520px]:grid-cols-1 gap-3">
+                        <div class="group relative overflow-hidden rounded-[28px] border border-white/10 bg-[#07111f]/90 p-5 transition duration-300 hover:-translate-y-1 hover:border-[#0f7cff]/55 hover:shadow-[0_20px_50px_rgba(15,124,255,0.15)]">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f7cff]/15 text-[#60a5fa]">
+                                    <i class="fa-solid fa-futbol text-xl"></i>
+                                </span>
+                                <span class="inter-800 rounded-full bg-emerald-400/10 px-3 py-1 text-[11px] text-emerald-300">+18%</span>
+                            </div>
+                            <p class="inter-700 mt-5 text-[12px] uppercase tracking-[0.18em] text-[#8ea2bf]">Jami gollar</p>
+                            <h3 class="exo-700 mt-1 text-[38px] leading-none text-white">128</h3>
+                        </div>
+
+                        <div class="group relative overflow-hidden rounded-[28px] border border-white/10 bg-[#07111f]/90 p-5 transition duration-300 hover:-translate-y-1 hover:border-[#0f7cff]/55 hover:shadow-[0_20px_50px_rgba(15,124,255,0.15)]">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/15 text-violet-300">
+                                    <i class="fa-solid fa-handshake-angle text-xl"></i>
+                                </span>
+                                <span class="inter-800 rounded-full bg-emerald-400/10 px-3 py-1 text-[11px] text-emerald-300">+11%</span>
+                            </div>
+                            <p class="inter-700 mt-5 text-[12px] uppercase tracking-[0.18em] text-[#8ea2bf]">Assistlar</p>
+                            <h3 class="exo-700 mt-1 text-[38px] leading-none text-white">74</h3>
+                        </div>
+
+                        <div class="group relative overflow-hidden rounded-[28px] border border-white/10 bg-[#07111f]/90 p-5 transition duration-300 hover:-translate-y-1 hover:border-[#0f7cff]/55 hover:shadow-[0_20px_50px_rgba(15,124,255,0.15)]">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-400/15 text-cyan-300">
+                                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                                </span>
+                                <span class="inter-800 rounded-full bg-emerald-400/10 px-3 py-1 text-[11px] text-emerald-300">+24%</span>
+                            </div>
+                            <p class="inter-700 mt-5 text-[12px] uppercase tracking-[0.18em] text-[#8ea2bf]">Seyvlar</p>
+                            <h3 class="exo-700 mt-1 text-[38px] leading-none text-white">96</h3>
+                        </div>
+
+                        <div class="group relative overflow-hidden rounded-[28px] border border-white/10 bg-[#07111f]/90 p-5 transition duration-300 hover:-translate-y-1 hover:border-[#0f7cff]/55 hover:shadow-[0_20px_50px_rgba(15,124,255,0.15)]">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-300">
+                                    <i class="fa-solid fa-users text-xl"></i>
+                                </span>
+                                <span class="inter-800 rounded-full bg-[#0f7cff]/10 px-3 py-1 text-[11px] text-[#60a5fa]">Active</span>
+                            </div>
+                            <p class="inter-700 mt-5 text-[12px] uppercase tracking-[0.18em] text-[#8ea2bf]">O‘yinchilar</p>
+                            <h3 class="exo-700 mt-1 text-[38px] leading-none text-white">32</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHARTS -->
+                <div id="statsCharts" class="mt-6 grid grid-cols-[1fr_380px] max-[1100px]:grid-cols-1 gap-5">
+                    <div class="rounded-[30px] border border-[#0f7cff]/20 bg-[#07111f]/90 p-5 shadow-[0_0_35px_rgba(15,124,255,0.10)]">
+                        <div class="mb-5 flex flex-col gap-3 min-[680px]:flex-row min-[680px]:items-center min-[680px]:justify-between">
+                            <div>
+                                <span class="inter-800 text-[11px] uppercase tracking-[0.22em] text-[#60a5fa]">Oylar bo‘yicha</span>
+                                <h3 class="exo-700 mt-1 text-[24px] uppercase text-white">Natijalar dinamikasi</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="inter-700 rounded-full bg-[#0f7cff]/10 px-3 py-1 text-[12px] text-[#60a5fa]">Gollar</span>
+                                <span class="inter-700 rounded-full bg-violet-500/10 px-3 py-1 text-[12px] text-violet-300">Assist</span>
+                                <span class="inter-700 rounded-full bg-cyan-400/10 px-3 py-1 text-[12px] text-cyan-300">Seyv</span>
+                            </div>
+                        </div>
+
+                        <div class="h-[340px] max-[520px]:h-[280px]">
+                            <canvas id="seasonTrendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="rounded-[30px] border border-[#0f7cff]/20 bg-[#07111f]/90 p-5 shadow-[0_0_35px_rgba(15,124,255,0.10)]">
+                        <div class="mb-5">
+                            <span class="inter-800 text-[11px] uppercase tracking-[0.22em] text-[#60a5fa]">Umumiy ulush</span>
+                            <h3 class="exo-700 mt-1 text-[24px] uppercase text-white">Statistika taqsimoti</h3>
+                        </div>
+
+                        <div class="mx-auto h-[280px] max-w-[320px]">
+                            <canvas id="statsDonutChart"></canvas>
+                        </div>
+
+                        <div class="mt-5 grid grid-cols-3 gap-2">
+                            <div class="rounded-2xl bg-white/5 p-3 text-center">
+                                <b class="exo-700 text-lg text-white">43%</b>
+                                <p class="inter-700 text-[11px] text-[#8ea2bf]">Gol</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/5 p-3 text-center">
+                                <b class="exo-700 text-lg text-white">25%</b>
+                                <p class="inter-700 text-[11px] text-[#8ea2bf]">Assist</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/5 p-3 text-center">
+                                <b class="exo-700 text-lg text-white">32%</b>
+                                <p class="inter-700 text-[11px] text-[#8ea2bf]">Seyv</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-[30px] border border-[#0f7cff]/20 bg-[#07111f]/90 p-5 shadow-[0_0_35px_rgba(15,124,255,0.10)]">
+                        <div class="mb-5">
+                            <span class="inter-800 text-[11px] uppercase tracking-[0.22em] text-[#60a5fa]">Top futbolchilar</span>
+                            <h3 class="exo-700 mt-1 text-[24px] uppercase text-white">Gol reytingi</h3>
+                        </div>
+                        <div class="h-[330px]">
+                            <canvas id="topPlayersChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="rounded-[30px] border border-[#0f7cff]/20 bg-[#07111f]/90 p-5 shadow-[0_0_35px_rgba(15,124,255,0.10)]">
+                        <div class="mb-5">
+                            <span class="inter-800 text-[11px] uppercase tracking-[0.22em] text-[#60a5fa]">Haftalik forma</span>
+                            <h3 class="exo-700 mt-1 text-[24px] uppercase text-white">May oyi</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <div class="mb-2 flex items-center justify-between">
+                                    <span class="inter-700 text-sm text-white">1-hafta</span>
+                                    <span class="inter-800 text-sm text-[#60a5fa]">38 gol</span>
+                                </div>
+                                <div class="h-3 overflow-hidden rounded-full bg-white/10">
+                                    <div class="h-full w-[78%] rounded-full bg-[linear-gradient(90deg,#0f7cff,#38bdf8)] shadow-[0_0_18px_rgba(15,124,255,0.55)]"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="mb-2 flex items-center justify-between">
+                                    <span class="inter-700 text-sm text-white">2-hafta</span>
+                                    <span class="inter-800 text-sm text-[#60a5fa]">44 gol</span>
+                                </div>
+                                <div class="h-3 overflow-hidden rounded-full bg-white/10">
+                                    <div class="h-full w-[90%] rounded-full bg-[linear-gradient(90deg,#0f7cff,#38bdf8)] shadow-[0_0_18px_rgba(15,124,255,0.55)]"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="mb-2 flex items-center justify-between">
+                                    <span class="inter-700 text-sm text-white">3-hafta</span>
+                                    <span class="inter-800 text-sm text-[#60a5fa]">41 gol</span>
+                                </div>
+                                <div class="h-3 overflow-hidden rounded-full bg-white/10">
+                                    <div class="h-full w-[84%] rounded-full bg-[linear-gradient(90deg,#0f7cff,#38bdf8)] shadow-[0_0_18px_rgba(15,124,255,0.55)]"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="mb-2 flex items-center justify-between">
+                                    <span class="inter-700 text-sm text-white">4-hafta</span>
+                                    <span class="inter-800 text-sm text-[#60a5fa]">49 gol</span>
+                                </div>
+                                <div class="h-3 overflow-hidden rounded-full bg-white/10">
+                                    <div class="h-full w-[100%] rounded-full bg-[linear-gradient(90deg,#0f7cff,#38bdf8)] shadow-[0_0_18px_rgba(15,124,255,0.55)]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 rounded-3xl border border-[#0f7cff]/20 bg-[#0f7cff]/10 p-4">
+                            <p class="inter-700 text-sm leading-[1.7] text-[#cfe3ff]">
+                                May oyida eng kuchli o‘sish 4-haftada ko‘rindi. Gol va assist bo‘yicha asosiy raqobat Azizbek, Sardor va Javohir orasida.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLE SECTION -->
+                <div id="statsTable" class="mt-6 overflow-hidden rounded-[34px] border border-[#0f7cff]/20 bg-[radial-gradient(circle_at_top_right,rgba(15,124,255,0.16),transparent_30%),linear-gradient(180deg,rgba(7,17,31,0.96),rgba(3,10,24,0.98))] shadow-[0_0_45px_rgba(15,124,255,0.12)]">
+                    <div class="border-b border-white/10 p-5 min-[760px]:p-6">
+                        <div class="flex flex-col gap-4 min-[920px]:flex-row min-[920px]:items-end min-[920px]:justify-between">
+                            <div>
+                                <span class="inter-800 text-[11px] uppercase tracking-[0.24em] text-[#60a5fa]">Jadval va reyting</span>
+                                <h3 class="exo-700 mt-2 text-[30px] uppercase text-white max-[520px]:text-[24px]">
+                                    Umumiy <span class="text-[#0f7cff]">statistika</span>
+                                </h3>
+                                <p class="inter-500 mt-2 max-w-160 text-sm leading-[1.7] text-[#9fb3cf]">
+                                    Asosiy tablarda umumiy, oylik va yillik natijalar chiqadi. Har bir bo‘lim ichida gollar, assistlar va seyvlar alohida ko‘rsatiladi.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-3 overflow-hidden rounded-2xl border border-white/10 bg-white/5 max-[520px]:grid-cols-1">
+                                <button type="button" data-stat-tab="overall" class="stat-tab active inter-800 px-5 py-3 text-sm text-white bg-[#0f7cff] shadow-[0_0_24px_rgba(15,124,255,0.35)] transition">
+                                    Umumiy
+                                </button>
+                                <button type="button" data-stat-tab="month" class="stat-tab inter-800 px-5 py-3 text-sm text-[#d5dbea] transition hover:bg-[#0f7cff]/20 hover:text-white">
+                                    Oy bo‘yicha
+                                </button>
+                                <button type="button" data-stat-tab="year" class="stat-tab inter-800 px-5 py-3 text-sm text-[#d5dbea] transition hover:bg-[#0f7cff]/20 hover:text-white">
+                                    Yil bo‘yicha
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 min-[760px]:p-6">
+                        <!-- OVERALL -->
+                        <div id="stat-overall" class="stat-panel">
+                            <div class="grid grid-cols-[1fr_320px] max-[1040px]:grid-cols-1 gap-4">
+                                <div class="overflow-hidden rounded-3xl border border-white/10 bg-[#07111f]/80">
+                                    <div class="flex flex-col gap-4 border-b border-white/10 px-5 py-4 min-[760px]:flex-row min-[760px]:items-center min-[760px]:justify-between">
+                                        <div>
+                                            <h4 class="exo-700 text-white text-[20px] uppercase">Umumiy reyting jadvali</h4>
+                                            <p class="inter-500 text-[13px] text-[#9fb3cf] mt-1">Barcha ko‘rsatkichlar bo‘yicha o‘yinchilar ro‘yxati</p>
+                                        </div>
+
+                                        <div class="flex flex-wrap gap-2">
+                                            <button type="button" data-inner-tab="overall-goals" class="inner-stat-tab active rounded-xl bg-[#0f7cff] px-4 py-2 text-sm text-white inter-800 shadow-[0_0_18px_rgba(15,124,255,0.35)] transition">Gollar</button>
+                                            <button type="button" data-inner-tab="overall-assists" class="inner-stat-tab rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-[#d5dbea] inter-800 hover:bg-[#0f7cff] hover:text-white transition">Assistlar</button>
+                                            <button type="button" data-inner-tab="overall-saves" class="inner-stat-tab rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-[#d5dbea] inter-800 hover:bg-[#0f7cff] hover:text-white transition">Seyvlar</button>
+                                        </div>
+                                    </div>
+
+                                    <div id="inner-overall-goals" class="inner-stat-panel">
+                                        <div class="overflow-x-auto">
+                                            <table class="w-full min-w-[780px]">
+                                                <thead class="bg-[#0b1b31]">
+                                                    <tr>
+                                                        <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">#</th>
+                                                        <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Ism familiya</th>
+                                                        <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4 whitespace-nowrap">Telefon</th>
+                                                        <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">O‘yin</th>
+                                                        <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Gollar</th>
+                                                        <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Assist</th>
+                                                        <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Seyv</th>
+                                                        <th class="text-right exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Reyting</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="divide-y divide-white/10">
+                                                    <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                        <td class="px-5 py-4 text-white font-bold">1</td>
+                                                        <td class="px-5 py-4 text-white font-bold">Azizbek Karimov</td>
+                                                        <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 90 123 45 67</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">14</td>
+                                                        <td class="px-5 py-4 text-center text-[#60a5fa] font-bold">24</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">9</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">0</td>
+                                                        <td class="px-5 py-4 text-right"><span class="rounded-full bg-[#0f7cff]/15 px-3 py-1 text-[#60a5fa] font-bold">96</span></td>
+                                                    </tr>
+                                                    <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                        <td class="px-5 py-4 text-white font-bold">2</td>
+                                                        <td class="px-5 py-4 text-white font-bold">Javohir Sobirov</td>
+                                                        <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 91 222 33 44</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">12</td>
+                                                        <td class="px-5 py-4 text-center text-[#60a5fa] font-bold">19</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">14</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">0</td>
+                                                        <td class="px-5 py-4 text-right"><span class="rounded-full bg-[#0f7cff]/15 px-3 py-1 text-[#60a5fa] font-bold">91</span></td>
+                                                    </tr>
+                                                    <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                        <td class="px-5 py-4 text-white font-bold">3</td>
+                                                        <td class="px-5 py-4 text-white font-bold">Sardor Rahimov</td>
+                                                        <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 93 555 66 77</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">13</td>
+                                                        <td class="px-5 py-4 text-center text-[#60a5fa] font-bold">16</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">21</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">0</td>
+                                                        <td class="px-5 py-4 text-right"><span class="rounded-full bg-[#0f7cff]/15 px-3 py-1 text-[#60a5fa] font-bold">89</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <div id="inner-overall-assists" class="inner-stat-panel hidden">
+                                        <div class="overflow-x-auto">
+                                            <table class="w-full min-w-[760px]">
+                                                <thead class="bg-[#0b1b31]">
+                                                    <tr>
+                                                        <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">#</th>
+                                                        <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">O‘yinchi</th>
+                                                        <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4 whitespace-nowrap">Telefon</th>
+                                                        <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">O‘yin</th>
+                                                        <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Assist</th>
+                                                        <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Gol</th>
+                                                        <th class="text-right exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Reyting</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="divide-y divide-white/10">
+                                                    <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                        <td class="px-5 py-4 text-white font-bold">1</td>
+                                                        <td class="px-5 py-4 text-white font-bold">Sardor Rahimov</td>
+                                                        <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 93 555 66 77</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">13</td>
+                                                        <td class="px-5 py-4 text-center text-[#60a5fa] font-bold">21</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">16</td>
+                                                        <td class="px-5 py-4 text-right text-white font-bold">89</td>
+                                                    </tr>
+                                                    <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                        <td class="px-5 py-4 text-white font-bold">2</td>
+                                                        <td class="px-5 py-4 text-white font-bold">Javohir Sobirov</td>
+                                                        <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 91 222 33 44</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">12</td>
+                                                        <td class="px-5 py-4 text-center text-[#60a5fa] font-bold">14</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">19</td>
+                                                        <td class="px-5 py-4 text-right text-white font-bold">91</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <div id="inner-overall-saves" class="inner-stat-panel hidden">
+                                        <div class="overflow-x-auto">
+                                            <table class="w-full min-w-[760px]">
+                                                <thead class="bg-[#0b1b31]">
+                                                    <tr>
+                                                        <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">#</th>
+                                                        <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Darvozabon</th>
+                                                        <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4 whitespace-nowrap">Telefon</th>
+                                                        <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">O‘yin</th>
+                                                        <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Seyvlar</th>
+                                                        <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">O‘tkazgan gol</th>
+                                                        <th class="text-right exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Foiz</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="divide-y divide-white/10">
+                                                    <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                        <td class="px-5 py-4 text-white font-bold">1</td>
+                                                        <td class="px-5 py-4 text-white font-bold">Akmal Tursunov</td>
+                                                        <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 94 777 88 99</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">12</td>
+                                                        <td class="px-5 py-4 text-center text-[#60a5fa] font-bold">38</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">9</td>
+                                                        <td class="px-5 py-4 text-right text-white font-bold">81%</td>
+                                                    </tr>
+                                                    <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                        <td class="px-5 py-4 text-white font-bold">2</td>
+                                                        <td class="px-5 py-4 text-white font-bold">Jasur Nabiyev</td>
+                                                        <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 99 111 22 33</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">10</td>
+                                                        <td class="px-5 py-4 text-center text-[#60a5fa] font-bold">31</td>
+                                                        <td class="px-5 py-4 text-center text-[#d7e4f5]">12</td>
+                                                        <td class="px-5 py-4 text-right text-white font-bold">72%</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="rounded-3xl border border-white/10 bg-[#07111f]/80 p-5">
+                                    <h4 class="exo-700 text-[20px] uppercase text-white">Eng yaxshi forma</h4>
+                                    <p class="inter-500 mt-1 text-sm text-[#9fb3cf]">Top-3 o‘yinchi qisqa reytingi</p>
+
+                                    <div class="mt-5 space-y-3">
+                                        <div class="rounded-2xl bg-[#0f7cff]/10 p-4">
+                                            <div class="flex items-center justify-between">
+                                                <b class="inter-800 text-white">Azizbek Karimov</b>
+                                                <span class="exo-700 text-[#60a5fa]">96</span>
+                                            </div>
+                                            <div class="mt-3 h-2 rounded-full bg-white/10">
+                                                <div class="h-full w-[96%] rounded-full bg-[#0f7cff]"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="rounded-2xl bg-white/5 p-4">
+                                            <div class="flex items-center justify-between">
+                                                <b class="inter-800 text-white">Javohir Sobirov</b>
+                                                <span class="exo-700 text-[#60a5fa]">91</span>
+                                            </div>
+                                            <div class="mt-3 h-2 rounded-full bg-white/10">
+                                                <div class="h-full w-[91%] rounded-full bg-[#0f7cff]"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="rounded-2xl bg-white/5 p-4">
+                                            <div class="flex items-center justify-between">
+                                                <b class="inter-800 text-white">Sardor Rahimov</b>
+                                                <span class="exo-700 text-[#60a5fa]">89</span>
+                                            </div>
+                                            <div class="mt-3 h-2 rounded-full bg-white/10">
+                                                <div class="h-full w-[89%] rounded-full bg-[#0f7cff]"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MONTH -->
+                        <div id="stat-month" class="stat-panel hidden">
+                            <div class="overflow-hidden rounded-3xl border border-white/10 bg-[#07111f]/80">
+                                <div class="flex flex-col gap-4 border-b border-white/10 px-5 py-4 min-[760px]:flex-row min-[760px]:items-center min-[760px]:justify-between">
+                                    <div>
+                                        <h4 class="exo-700 text-white text-[20px] uppercase">Oy bo‘yicha statistika</h4>
+                                        <p class="inter-500 text-[13px] text-[#9fb3cf] mt-1">Joriy oyda futbolchilar natijasi</p>
+                                    </div>
+
+                                    <div class="flex flex-wrap gap-2">
+                                        <button type="button" data-inner-tab="month-goals" class="inner-stat-tab active rounded-xl bg-[#0f7cff] px-4 py-2 text-sm text-white inter-800 shadow-[0_0_18px_rgba(15,124,255,0.35)] transition">Gollar</button>
+                                        <button type="button" data-inner-tab="month-assists" class="inner-stat-tab rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-[#d5dbea] inter-800 hover:bg-[#0f7cff] hover:text-white transition">Assistlar</button>
+                                        <button type="button" data-inner-tab="month-saves" class="inner-stat-tab rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-[#d5dbea] inter-800 hover:bg-[#0f7cff] hover:text-white transition">Seyvlar</button>
+                                    </div>
+                                </div>
+
+                                <div id="inner-month-goals" class="inner-stat-panel">
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full min-w-[850px]">
+                                            <thead class="bg-[#0b1b31]">
+                                                <tr>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">#</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Ism familiya</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4 whitespace-nowrap">Telefon</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">1-hafta</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">2-hafta</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">3-hafta</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">4-hafta</th>
+                                                    <th class="text-right exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Jami</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-white/10">
+                                                <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                    <td class="px-5 py-4 text-white font-bold">1</td>
+                                                    <td class="px-5 py-4 text-white font-bold">Azizbek Karimov</td>
+                                                    <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 90 123 45 67</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">3</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">5</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">4</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">6</td>
+                                                    <td class="px-5 py-4 text-right text-[#60a5fa] font-bold">18</td>
+                                                </tr>
+                                                <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                    <td class="px-5 py-4 text-white font-bold">2</td>
+                                                    <td class="px-5 py-4 text-white font-bold">Sardor Rahimov</td>
+                                                    <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 93 555 66 77</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">2</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">4</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">4</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">5</td>
+                                                    <td class="px-5 py-4 text-right text-[#60a5fa] font-bold">15</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div id="inner-month-assists" class="inner-stat-panel hidden">
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full min-w-[850px]">
+                                            <thead class="bg-[#0b1b31]">
+                                                <tr>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">#</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">O‘yinchi</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4 whitespace-nowrap">Telefon</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">1-hafta</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">2-hafta</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">3-hafta</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">4-hafta</th>
+                                                    <th class="text-right exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Jami assist</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-white/10">
+                                                <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                    <td class="px-5 py-4 text-white font-bold">1</td>
+                                                    <td class="px-5 py-4 text-white font-bold">Sardor Rahimov</td>
+                                                    <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 93 555 66 77</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">2</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">3</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">2</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">2</td>
+                                                    <td class="px-5 py-4 text-right text-[#60a5fa] font-bold">9</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div id="inner-month-saves" class="inner-stat-panel hidden">
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full min-w-[850px]">
+                                            <thead class="bg-[#0b1b31]">
+                                                <tr>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">#</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Darvozabon</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4 whitespace-nowrap">Telefon</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">1-hafta</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">2-hafta</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">3-hafta</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">4-hafta</th>
+                                                    <th class="text-right exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Jami seyv</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-white/10">
+                                                <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                    <td class="px-5 py-4 text-white font-bold">1</td>
+                                                    <td class="px-5 py-4 text-white font-bold">Akmal Tursunov</td>
+                                                    <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 94 777 88 99</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">8</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">11</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">9</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">10</td>
+                                                    <td class="px-5 py-4 text-right text-[#60a5fa] font-bold">38</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- YEAR -->
+                        <div id="stat-year" class="stat-panel hidden">
+                            <div class="overflow-hidden rounded-3xl border border-white/10 bg-[#07111f]/80">
+                                <div class="flex flex-col gap-4 border-b border-white/10 px-5 py-4 min-[760px]:flex-row min-[760px]:items-center min-[760px]:justify-between">
+                                    <div>
+                                        <h4 class="exo-700 text-white text-[20px] uppercase">Yil bo‘yicha statistika</h4>
+                                        <p class="inter-500 text-[13px] text-[#9fb3cf] mt-1">2026-yil umumiy natijalari</p>
+                                    </div>
+
+                                    <div class="flex flex-wrap gap-2">
+                                        <button type="button" data-inner-tab="year-goals" class="inner-stat-tab active rounded-xl bg-[#0f7cff] px-4 py-2 text-sm text-white inter-800 shadow-[0_0_18px_rgba(15,124,255,0.35)] transition">Gollar</button>
+                                        <button type="button" data-inner-tab="year-assists" class="inner-stat-tab rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-[#d5dbea] inter-800 hover:bg-[#0f7cff] hover:text-white transition">Assistlar</button>
+                                        <button type="button" data-inner-tab="year-saves" class="inner-stat-tab rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-[#d5dbea] inter-800 hover:bg-[#0f7cff] hover:text-white transition">Seyvlar</button>
+                                    </div>
+                                </div>
+
+                                <div id="inner-year-goals" class="inner-stat-panel">
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full min-w-[900px]">
+                                            <thead class="bg-[#0b1b31]">
+                                                <tr>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">#</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Ism familiya</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4 whitespace-nowrap">Telefon</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Yan</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Fev</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Mar</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Apr</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">May</th>
+                                                    <th class="text-right exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Jami</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-white/10">
+                                                <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                    <td class="px-5 py-4 text-white font-bold">1</td>
+                                                    <td class="px-5 py-4 text-white font-bold">Azizbek Karimov</td>
+                                                    <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 90 123 45 67</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">3</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">4</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">6</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">5</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">6</td>
+                                                    <td class="px-5 py-4 text-right text-[#60a5fa] font-bold">24</td>
+                                                </tr>
+                                                <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                    <td class="px-5 py-4 text-white font-bold">2</td>
+                                                    <td class="px-5 py-4 text-white font-bold">Javohir Sobirov</td>
+                                                    <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 91 222 33 44</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">2</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">3</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">4</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">5</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">5</td>
+                                                    <td class="px-5 py-4 text-right text-[#60a5fa] font-bold">19</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div id="inner-year-assists" class="inner-stat-panel hidden">
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full min-w-[900px]">
+                                            <thead class="bg-[#0b1b31]">
+                                                <tr>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">#</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">O‘yinchi</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4 whitespace-nowrap">Telefon</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Yan</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Fev</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Mar</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Apr</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">May</th>
+                                                    <th class="text-right exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Jami assist</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-white/10">
+                                                <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                    <td class="px-5 py-4 text-white font-bold">1</td>
+                                                    <td class="px-5 py-4 text-white font-bold">Sardor Rahimov</td>
+                                                    <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 93 555 66 77</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">3</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">4</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">5</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">5</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">4</td>
+                                                    <td class="px-5 py-4 text-right text-[#60a5fa] font-bold">21</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div id="inner-year-saves" class="inner-stat-panel hidden">
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full min-w-[900px]">
+                                            <thead class="bg-[#0b1b31]">
+                                                <tr>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">#</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Darvozabon</th>
+                                                    <th class="text-left exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4 whitespace-nowrap">Telefon</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Yan</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Fev</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Mar</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Apr</th>
+                                                    <th class="text-center exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">May</th>
+                                                    <th class="text-right exo-700 uppercase text-[12px] text-[#8ea2bf] px-5 py-4">Jami seyv</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-white/10">
+                                                <tr class="hover:bg-[#0f7cff]/10 transition">
+                                                    <td class="px-5 py-4 text-white font-bold">1</td>
+                                                    <td class="px-5 py-4 text-white font-bold">Akmal Tursunov</td>
+                                                    <td class="px-5 py-4 text-[#9fb3cf] whitespace-nowrap">+998 94 777 88 99</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">5</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">7</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">8</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">8</td>
+                                                    <td class="px-5 py-4 text-center text-[#d7e4f5]">10</td>
+                                                    <td class="px-5 py-4 text-right text-[#60a5fa] font-bold">38</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIGN UP -->
+        <section id="contact" class="my-20">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="bg-[#07111f] shadow-[0_0_45px_rgba(15,124,255,0.12)] rounded-[28px] border border-[#0f7cff]/20 overflow-hidden">
+
+                    <!-- TOP TITLE -->
+                    <div class="px-6 lg:px-8 pt-6 lg:pt-8 pb-5 border-b border-white/10 bg-[#06111f]/60">
+                        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+                            <div>
+                                <span class="inter-700 text-[11px] uppercase tracking-[0.24em] text-blue-600/60">
+                                    ZAFFA Football
+                                </span>
+
+                                <h3 class="exo-700 text-[30px] lg:text-[40px] leading-[1.1] uppercase text-white mt-3">
+                                    O‘yinga <span class="text-blue-600">"Yoziling"</span>
+                                </h3>
+                            </div>
+
+                            <p class="inter-500 text-[14px] leading-[1.7] text-[#94a3b8] ">
+                                Futbol o‘yinida qatnashish uchun ism, familiya va telefon raqamingizni qoldiring.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CONTENT -->
+                    <div class="p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[1fr_390px] gap-6 items-stretch">
+
+                        <!-- LEFT INFO -->
+                        <div class="transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0f7cff]/55 hover:shadow-[0_18px_45px_rgba(15,124,255,0.16)] h-full rounded-3xl border border-[#0f7cff]/25 bg-[#081525] p-5 lg:p-6">
+                            <div class="flex items-start gap-4 max-[520px]:flex-col">
+                                <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#0f7cff] flex items-center justify-center text-white shadow-[0_0_25px_rgba(15,124,255,0.45)]">
+                                    <i class="fa-solid fa-futbol"></i>
+                                </div>
+
+                                <div>
+                                    <h4 class="exo-700 text-white text-[21px] max-[520px]:text-[18px] uppercase leading-tight">
+                                        Futbol o‘yiniga <span class="text-blue-600">"qatnashmoqchimisiz"</span> ?
+                                    </h4>
+
+                                    <p class="inter-500 text-lg max-[520px]:text-[14px] max-[520px]:leading-[1.7] leading-[1.8] text-[#cbd5e1] mt-3">
+                                        Ma’lumotlaringizni yuboring. Admin siz bilan bog‘lanib, o‘yin vaqti, joyi va ro‘yxatga qo‘shilish bo‘yicha ma’lumot beradi.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 grid grid-cols-3 max-[760px]:grid-cols-1 gap-3">
+
+                                <!-- 1 STEP -->
+                                <div class="rounded-2xl bg-[#07111f] border border-white/10 px-4 py-4">
+                                    <span class="block inter-700 text-sm text-[#64748b] uppercase">
+                                        1 - qadam
+                                    </span>
+
+                                    <b class="block inter-500 text-lg text-white mt-1">
+                                        Ma’lumot qoldiring
+                                    </b>
+                                </div>
+
+                                <!-- 2 STEP -->
+                                <div class="rounded-2xl bg-[#07111f] border border-white/10 px-4 py-4">
+                                    <span class="block inter-700 text-sm text-[#64748b] uppercase">
+                                        2 - qadam
+                                    </span>
+
+                                    <b class="block inter-500 text-lg text-white mt-1">
+                                        Admin tekshiradi
+                                    </b>
+                                </div>
+
+                                <!-- 3 STEP -->
+                                <div class="rounded-2xl bg-[#07111f] border border-white/10 px-4 py-4">
+                                    <span class="block inter-700 text-sm text-[#64748b] uppercase">
+                                        3 - qadam
+                                    </span>
+
+                                    <b class="block inter-500 text-lg text-white mt-1">
+                                        O‘yinga qo‘shiladi
+                                    </b>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FORM -->
+                        <form action="#" method="POST" class="h-full bg-[#0b1627] border border-white/10 rounded-3xl p-5 space-y-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0f7cff]/55 hover:shadow-[0_18px_45px_rgba(15,124,255,0.16)]">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="inter-700 block text-[12px] text-[#94a3b8] mb-2">
+                                        Ism
+                                    </label>
+
+                                    <input 
+                                        type="text" 
+                                        name="first_name" 
+                                        placeholder="Ismingiz"
+                                        required
+                                        class="w-full h-12 rounded-xl bg-[#07111f] border border-white/10 outline-none px-4 text-white placeholder:text-[#64748b] focus:border-blue-600 focus:shadow-[0_0_0_3px_rgba(15,124,255,0.12)] transition-all duration-300"
+                                    >
+                                </div>
+
+                                <div>
+                                    <label class="inter-700 block text-[12px] text-[#94a3b8] mb-2">
+                                        Familiya
+                                    </label>
+                                    
+                                    <input 
+                                        type="text" 
+                                        name="last_name" 
+                                        placeholder="Familiyangiz"
+                                        required
+                                        class="w-full h-12 rounded-xl bg-[#07111f] border border-white/10 outline-none px-4 text-white placeholder:text-[#64748b] focus:border-blue-600 focus:shadow-[0_0_0_3px_rgba(15,124,255,0.12)] transition-all duration-300"
+                                    >
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="inter-700 block text-[12px] text-[#94a3b8] mb-2">
+                                    Telefon raqam
+                                </label>
+
+                                <div class="flex h-12 rounded-2xl bg-[#07111f] border border-white/10 overflow-hidden focus-within:border-blue-600 focus-within:shadow-[0_0_0_3px_rgba(15,124,255,0.12)] transition-all duration-300">
+                                    <span class="inter-500 flex items-center px-4 bg-[#0f7cff]/10 text-[#60a5fa] border-r border-white/10">
+                                        +998
+                                    </span>
+
+                                    <input 
+                                        type="tel" 
+                                        name="phone" 
+                                        placeholder="__ ___ __ __"
+                                        required
+                                        class="flex-1 min-w-0 bg-transparent outline-none px-4 text-white placeholder:text-[#64748b]"
+                                    >
+                                </div>
+                            </div>
+
+                            <button 
+                                type="submit" 
+                                class="relative overflow-hidden inter-800 w-full h-12 rounded-2xl bg-[#0f7cff] text-white shadow-[0_0_24px_rgba(15,124,255,0.35)] hover:bg-[#006be6] hover:shadow-[0_0_32px_rgba(15,124,255,0.55)] transition"
+                            >
+                                O‘yinga ariza qoldirish
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#06111f] border-t-2 border-[#0f7cff]/20 py-7">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-5">
+            <nav class="flex items-center gap-6">
+                <a href="/index.html" class="inter-500 text-sm text-white hover:text-blue-600 transition-all duration-300">Asosiy</a>
+                <a href="#" class="inter-500 text-sm text-white hover:text-blue-600 transition-all duration-300">Yangiliklar</a>
+                <a href="#" class="inter-500 text-sm text-white hover:text-blue-600 transition-all duration-300">Aloqa</a>
+                <a href="#" class="inter-500 text-sm text-white hover:text-blue-600 transition-all duration-300">Biz haqimizda</a>
+            </nav>
+
+            <p class="inter-400 text-sm text-[#aab4c6]">
+                ZAFFA Football © 2026. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- LIGHTGALLERY JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/lightgallery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/zoom/lg-zoom.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/thumbnail/lg-thumbnail.min.js"></script>
+
+    <!-- CHART JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- MAIN JS -->
+    <script src="/src/js/main.js"></script>
+    <script src="/src/js/lightGallery.js"></script>
+    <script src="/src/js/modelMenu.js"></script>
+    <script src="/src/js/scrollProgress.js"></script>
+    <script src="/src/js/tab.js"></script>
+    <script src="/src/js/chart.js"></script>
+</body>
+</html>

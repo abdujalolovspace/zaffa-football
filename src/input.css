@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* FONTS */
+@font-face {
+  font-family: 'Inter';
+  src: url('/src/fonts/Inter-VariableFont_opsz\,wght.ttf');
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: 'Exo';
+  src: url('/src/fonts/Exo2-Bold.ttf');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'Exo';
+  src: url('/src/fonts/Exo2-Medium.ttf');
+  font-weight: 400;
+}
+
+.inter-700 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+.inter-600 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+.inter-500 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+
+.inter-400 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+}
+
+.exo-700 {
+  font-family: 'Exo', sans-serif;
+  font-weight: 700;
+}
+
+.exo-400 {
+  font-family: 'Exo', sans-serif;
+  font-weight: 400;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.mobile-menu.active {
+  display: block;
+}
+
+/* SCROLLBAR STYLE */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020817;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0f7cff, #005ed1);
+  border-radius: 999px;
+  border: 2px solid #020817;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #38bdf8, #0f7cff);
+}
+
+::-webkit-scrollbar-corner {
+  background: #020817;
+}

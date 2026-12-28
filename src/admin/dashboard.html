@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAFFA Football | Admin Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Tailwind output -->
+    <link rel="stylesheet" href="../output.css">
+</head>
+
+<body class="bg-[#020817] text-white">
+
+    <div class="min-h-screen bg-[#020817]">
+
+        <!-- MOBILE OVERLAY -->
+        <div id="sidebarOverlay"
+            class="fixed inset-0 z-[80] hidden bg-black/60 backdrop-blur-sm max-[900px]:block max-[900px]:opacity-0 max-[900px]:pointer-events-none transition-all duration-300">
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar"
+            class="fixed left-0 top-0 z-[90] h-screen w-[280px] border-r border-white/10 bg-[#050d19] px-4 py-5 transition-all duration-300 max-[900px]:-translate-x-full">
+
+            <!-- LOGO -->
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f7cff] text-white shadow-[0_0_28px_rgba(15,124,255,0.45)]">
+                        <i class="fa-solid fa-futbol text-[20px]"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="exo-700 text-[20px] leading-none uppercase tracking-[1px]">
+                            ZAFFA
+                        </h1>
+                        <p class="inter-700 mt-1 text-[11px] uppercase tracking-[1.6px] text-[#60a5fa]">
+                            Football Admin
+                        </p>
+                    </div>
+                </a>
+
+                <button id="sidebarClose"
+                    class="hidden h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white max-[900px]:flex">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- ADMIN INFO -->
+            <div class="mt-6 rounded-3xl border border-white/10 bg-[#07111f] p-4">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0f7cff]/15 text-[#60a5fa]">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="inter-700 text-[14px]">Admin</h3>
+                        <p class="inter-400 mt-0.5 text-[12px] text-[#94a3b8]">Boshqaruvchi</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENU -->
+            <nav class="mt-6 space-y-2">
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl bg-[#0f7cff] px-4 py-3 inter-700 text-[14px] text-white shadow-[0_0_24px_rgba(15,124,255,0.35)]">
+                    <i class="fa-solid fa-chart-pie w-5"></i>
+                    Dashboard
+                </a>
+
+                <a href="games.html"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-calendar-days w-5 text-[#60a5fa]"></i>
+                    O‘yinlar
+                </a>
+
+                <a href="players.html"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-users w-5 text-[#60a5fa]"></i>
+                    Futbolchilar
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-table-list w-5 text-[#60a5fa]"></i>
+                    Ro‘yxatlar
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-chart-line w-5 text-[#60a5fa]"></i>
+                    Statistika
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-images w-5 text-[#60a5fa]"></i>
+                    Galereya
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl px-4 py-3 inter-600 text-[14px] text-[#94a3b8] transition hover:bg-white/5 hover:text-white">
+                    <i class="fa-solid fa-gear w-5 text-[#60a5fa]"></i>
+                    Sozlamalar
+                </a>
+            </nav>
+
+            <!-- BOTTOM -->
+            <div class="absolute bottom-5 left-4 right-4">
+                <a href="#"
+                    class="flex items-center gap-3 rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 inter-700 text-[14px] text-red-400 transition hover:bg-red-500/15">
+                    <i class="fa-solid fa-arrow-right-from-bracket w-5"></i>
+                    Chiqish
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="pl-[280px] max-[900px]:pl-0">
+
+            <!-- TOPBAR -->
+            <header
+                class="sticky top-0 z-[60] border-b border-white/10 bg-[#020817]/80 backdrop-blur-xl">
+                <div class="flex min-h-[78px] items-center justify-between gap-4 px-6 max-[700px]:px-4">
+
+                    <div class="flex items-center gap-4">
+                        <button id="sidebarOpen"
+                            class="hidden h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-[#07111f] text-white max-[900px]:flex">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                        <div>
+                            <p class="inter-600 text-[12px] uppercase tracking-[1.6px] text-[#60a5fa]">
+                                ZAFFA Football
+                            </p>
+                            <h2 class="exo-700 mt-1 text-[22px] uppercase max-[600px]:text-[18px]">
+                                Admin Dashboard
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 max-[600px]:gap-2">
+                        <button
+                            class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-[#07111f] text-[#94a3b8] transition hover:border-[#0f7cff]/50 hover:text-white">
+                            <i class="fa-solid fa-bell"></i>
+                        </button>
+
+                        <a href="#"
+                            class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 py-3 inter-700 text-[14px] text-white shadow-[0_0_28px_rgba(15,124,255,0.35)] transition hover:-translate-y-0.5 hover:bg-[#2f8cff] max-[600px]:px-4">
+                            <i class="fa-solid fa-plus"></i>
+                            <span class="max-[600px]:hidden">Yangi o‘yin</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- DASHBOARD -->
+            <main class="px-6 py-7 max-[700px]:px-4">
+
+                <!-- PAGE TITLE -->
+                <section
+                    class="relative overflow-hidden rounded-[32px] border border-white/10 bg-[#07111f] p-7 shadow-[0_0_45px_rgba(15,124,255,0.10)] max-[700px]:p-5">
+
+                    <div
+                        class="pointer-events-none absolute right-[-120px] top-[-120px] h-[280px] w-[280px] rounded-full bg-[#0f7cff]/20 blur-[80px]">
+                    </div>
+
+                    <div class="relative z-10 flex items-center justify-between gap-5 max-[850px]:flex-col max-[850px]:items-start">
+                        <div>
+                            <p class="inter-700 text-[13px] uppercase tracking-[1.8px] text-[#0f7cff]">
+                                Boshqaruv paneli
+                            </p>
+
+                            <h1 class="exo-700 mt-3 text-[36px] uppercase leading-tight max-[700px]:text-[28px]">
+                                Dashboard
+                            </h1>
+
+                            <p class="inter-400 mt-3 max-w-[700px] text-[14px] leading-[1.8] text-[#94a3b8]">
+                                O‘yinlar, ro‘yxatdan o‘tgan futbolchilar, statistika va oxirgi ma’lumotlarni bitta joydan boshqaring.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="#"
+                                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 inter-700 text-[14px] text-white transition hover:border-[#0f7cff]/50 hover:bg-[#0f7cff]/10">
+                                <i class="fa-solid fa-eye"></i>
+                                Saytni ko‘rish
+                            </a>
+
+                            <a href="#"
+                                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 py-3 inter-700 text-[14px] text-white shadow-[0_0_28px_rgba(15,124,255,0.35)] transition hover:bg-[#2f8cff]">
+                                <i class="fa-solid fa-plus"></i>
+                                O‘yin yaratish
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STATS CARDS -->
+                <section class="mt-6 grid grid-cols-4 gap-4 max-[1200px]:grid-cols-2 max-[620px]:grid-cols-1">
+
+                    <div
+                        class="rounded-3xl border border-white/10 bg-[#07111f] p-5 shadow-[0_0_35px_rgba(15,124,255,0.08)] transition hover:-translate-y-1 hover:border-[#0f7cff]/50">
+                        <div class="flex items-center justify-between">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f7cff]/15 text-[#60a5fa]">
+                                <i class="fa-solid fa-futbol text-[20px]"></i>
+                            </div>
+
+                            <span class="rounded-full bg-emerald-500/10 px-3 py-1 inter-700 text-[12px] text-emerald-400">
+                                +12%
+                            </span>
+                        </div>
+
+                        <p class="inter-500 mt-5 text-[14px] text-[#94a3b8]">Jami o‘yinlar</p>
+                        <h3 class="exo-700 mt-2 text-[34px]">24</h3>
+                    </div>
+
+                    <div
+                        class="rounded-3xl border border-white/10 bg-[#07111f] p-5 shadow-[0_0_35px_rgba(15,124,255,0.08)] transition hover:-translate-y-1 hover:border-[#0f7cff]/50">
+                        <div class="flex items-center justify-between">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f7cff]/15 text-[#60a5fa]">
+                                <i class="fa-solid fa-users text-[20px]"></i>
+                            </div>
+
+                            <span class="rounded-full bg-emerald-500/10 px-3 py-1 inter-700 text-[12px] text-emerald-400">
+                                +38
+                            </span>
+                        </div>
+
+                        <p class="inter-500 mt-5 text-[14px] text-[#94a3b8]">Futbolchilar</p>
+                        <h3 class="exo-700 mt-2 text-[34px]">186</h3>
+                    </div>
+
+                    <div
+                        class="rounded-3xl border border-white/10 bg-[#07111f] p-5 shadow-[0_0_35px_rgba(15,124,255,0.08)] transition hover:-translate-y-1 hover:border-[#0f7cff]/50">
+                        <div class="flex items-center justify-between">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f7cff]/15 text-[#60a5fa]">
+                                <i class="fa-solid fa-calendar-check text-[20px]"></i>
+                            </div>
+
+                            <span class="rounded-full bg-[#0f7cff]/10 px-3 py-1 inter-700 text-[12px] text-[#60a5fa]">
+                                Bugun
+                            </span>
+                        </div>
+
+                        <p class="inter-500 mt-5 text-[14px] text-[#94a3b8]">Bugungi o‘yin</p>
+                        <h3 class="exo-700 mt-2 text-[34px]">1</h3>
+                    </div>
+
+                    <div
+                        class="rounded-3xl border border-white/10 bg-[#07111f] p-5 shadow-[0_0_35px_rgba(15,124,255,0.08)] transition hover:-translate-y-1 hover:border-[#0f7cff]/50">
+                        <div class="flex items-center justify-between">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0f7cff]/15 text-[#60a5fa]">
+                                <i class="fa-solid fa-chart-line text-[20px]"></i>
+                            </div>
+
+                            <span class="rounded-full bg-amber-500/10 px-3 py-1 inter-700 text-[12px] text-amber-400">
+                                Oy
+                            </span>
+                        </div>
+
+                        <p class="inter-500 mt-5 text-[14px] text-[#94a3b8]">Umumiy gollar</p>
+                        <h3 class="exo-700 mt-2 text-[34px]">342</h3>
+                    </div>
+
+                </section>
+
+                <!-- MAIN GRID -->
+                <section class="mt-6 grid grid-cols-[1fr_380px] gap-5 max-[1180px]:grid-cols-1">
+
+                    <!-- NEXT MATCH -->
+                    <div
+                        class="rounded-3xl border border-white/10 bg-[#07111f] p-6 shadow-[0_0_40px_rgba(15,124,255,0.08)] max-[700px]:p-5">
+
+                        <div class="flex items-start justify-between gap-4 max-[700px]:flex-col">
+                            <div>
+                                <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-[#0f7cff]">
+                                    Yaqin o‘yin
+                                </p>
+
+                                <h2 class="exo-700 mt-2 text-[26px] uppercase max-[700px]:text-[22px]">
+                                    Yakshanba futbol o‘yini
+                                </h2>
+
+                                <p class="inter-400 mt-2 max-w-[650px] text-[14px] leading-[1.7] text-[#94a3b8]">
+                                    Bu blokda eng yaqin o‘yin sanasi, vaqti, ro‘yxatdan o‘tgan futbolchilar va status ko‘rsatiladi.
+                                </p>
+                            </div>
+
+                            <span
+                                class="rounded-full border border-[#0f7cff]/40 bg-[#0f7cff]/10 px-4 py-2 inter-700 text-[13px] text-[#60a5fa]">
+                                Active
+                            </span>
+                        </div>
+
+                        <div class="mt-6 grid grid-cols-3 gap-4 max-[760px]:grid-cols-1">
+                            <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                <p class="inter-500 text-[13px] text-[#94a3b8]">Sana</p>
+                                <h3 class="inter-700 mt-2 text-[16px]">26 May, 2026</h3>
+                            </div>
+
+                            <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                <p class="inter-500 text-[13px] text-[#94a3b8]">Vaqt</p>
+                                <h3 class="inter-700 mt-2 text-[16px]">19:00</h3>
+                            </div>
+
+                            <div class="rounded-2xl border border-white/10 bg-[#020817] p-4">
+                                <p class="inter-500 text-[13px] text-[#94a3b8]">Ro‘yxat</p>
+                                <h3 class="inter-700 mt-2 text-[16px]">18 / 22</h3>
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            <div class="mb-2 flex items-center justify-between">
+                                <p class="inter-600 text-[13px] text-[#94a3b8]">Ro‘yxat to‘lishi</p>
+                                <p class="inter-700 text-[13px] text-white">82%</p>
+                            </div>
+
+                            <div class="h-3 overflow-hidden rounded-full bg-white/10">
+                                <div class="h-full w-[82%] rounded-full bg-[#0f7cff] shadow-[0_0_20px_rgba(15,124,255,0.6)]">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <a href="#"
+                                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0f7cff] px-5 py-3 inter-700 text-[14px] text-white transition hover:bg-[#2f8cff]">
+                                <i class="fa-solid fa-eye"></i>
+                                Batafsil
+                            </a>
+
+                            <a href="#"
+                                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 inter-700 text-[14px] text-white transition hover:border-[#0f7cff]/50 hover:bg-[#0f7cff]/10">
+                                <i class="fa-solid fa-pen"></i>
+                                Tahrirlash
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- QUICK ACTIONS -->
+                    <div
+                        class="rounded-3xl border border-white/10 bg-[#07111f] p-6 shadow-[0_0_40px_rgba(15,124,255,0.08)] max-[700px]:p-5">
+
+                        <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-[#0f7cff]">
+                            Tezkor amallar
+                        </p>
+
+                        <h2 class="exo-700 mt-2 text-[24px] uppercase">
+                            Boshqaruv
+                        </h2>
+
+                        <div class="mt-5 space-y-3">
+                            <a href="#"
+                                class="flex items-center justify-between rounded-2xl border border-white/10 bg-[#020817] p-4 transition hover:border-[#0f7cff]/50 hover:bg-[#0f7cff]/10">
+                                <span class="flex items-center gap-3 inter-700 text-[14px]">
+                                    <i class="fa-solid fa-plus text-[#0f7cff]"></i>
+                                    O‘yin qo‘shish
+                                </span>
+                                <i class="fa-solid fa-arrow-right text-[#64748b]"></i>
+                            </a>
+
+                            <a href="#"
+                                class="flex items-center justify-between rounded-2xl border border-white/10 bg-[#020817] p-4 transition hover:border-[#0f7cff]/50 hover:bg-[#0f7cff]/10">
+                                <span class="flex items-center gap-3 inter-700 text-[14px]">
+                                    <i class="fa-solid fa-user-plus text-[#0f7cff]"></i>
+                                    Futbolchi qo‘shish
+                                </span>
+                                <i class="fa-solid fa-arrow-right text-[#64748b]"></i>
+                            </a>
+
+                            <a href="#"
+                                class="flex items-center justify-between rounded-2xl border border-white/10 bg-[#020817] p-4 transition hover:border-[#0f7cff]/50 hover:bg-[#0f7cff]/10">
+                                <span class="flex items-center gap-3 inter-700 text-[14px]">
+                                    <i class="fa-solid fa-table text-[#0f7cff]"></i>
+                                    Statistikani ko‘rish
+                                </span>
+                                <i class="fa-solid fa-arrow-right text-[#64748b]"></i>
+                            </a>
+
+                            <a href="#"
+                                class="flex items-center justify-between rounded-2xl border border-white/10 bg-[#020817] p-4 transition hover:border-[#0f7cff]/50 hover:bg-[#0f7cff]/10">
+                                <span class="flex items-center gap-3 inter-700 text-[14px]">
+                                    <i class="fa-solid fa-image text-[#0f7cff]"></i>
+                                    Galereya qo‘shish
+                                </span>
+                                <i class="fa-solid fa-arrow-right text-[#64748b]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- TABLES -->
+                <section class="mt-6 grid grid-cols-2 gap-5 max-[1180px]:grid-cols-1">
+
+                    <!-- PLAYERS TABLE -->
+                    <div
+                        class="rounded-3xl border border-white/10 bg-[#07111f] p-6 shadow-[0_0_40px_rgba(15,124,255,0.08)] max-[700px]:p-5">
+
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-[#0f7cff]">
+                                    Futbolchilar
+                                </p>
+
+                                <h2 class="exo-700 mt-2 text-[22px] uppercase">
+                                    Oxirgi ro‘yxatlar
+                                </h2>
+                            </div>
+
+                            <a href="#" class="inter-700 text-[13px] text-[#60a5fa] hover:text-white">
+                                Barchasi
+                            </a>
+                        </div>
+
+                        <div class="mt-5 overflow-x-auto">
+                            <table class="w-full min-w-[560px] border-collapse">
+                                <thead>
+                                    <tr class="border-b border-white/10 text-left">
+                                        <th class="py-3 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Ism</th>
+                                        <th class="py-3 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Telefon</th>
+                                        <th class="py-3 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-4 pr-4 inter-600 text-[14px]">Azizbek Karimov</td>
+                                        <td class="py-4 pr-4 inter-500 text-[14px] text-[#94a3b8]">+998 90 123 45 67</td>
+                                        <td class="py-4 pr-4">
+                                            <span class="rounded-full bg-emerald-500/10 px-3 py-1 inter-700 text-[12px] text-emerald-400">
+                                                Tasdiqlandi
+                                            </span>
+                                        </td>
+                                    </tr>
+
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-4 pr-4 inter-600 text-[14px]">Javohir Aliyev</td>
+                                        <td class="py-4 pr-4 inter-500 text-[14px] text-[#94a3b8]">+998 91 555 22 11</td>
+                                        <td class="py-4 pr-4">
+                                            <span class="rounded-full bg-amber-500/10 px-3 py-1 inter-700 text-[12px] text-amber-400">
+                                                Kutilmoqda
+                                            </span>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="py-4 pr-4 inter-600 text-[14px]">Sardor Nazarov</td>
+                                        <td class="py-4 pr-4 inter-500 text-[14px] text-[#94a3b8]">+998 99 777 88 99</td>
+                                        <td class="py-4 pr-4">
+                                            <span class="rounded-full bg-emerald-500/10 px-3 py-1 inter-700 text-[12px] text-emerald-400">
+                                                Tasdiqlandi
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- GAMES TABLE -->
+                    <div
+                        class="rounded-3xl border border-white/10 bg-[#07111f] p-6 shadow-[0_0_40px_rgba(15,124,255,0.08)] max-[700px]:p-5">
+
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <p class="inter-700 text-[13px] uppercase tracking-[1.5px] text-[#0f7cff]">
+                                    O‘yinlar
+                                </p>
+
+                                <h2 class="exo-700 mt-2 text-[22px] uppercase">
+                                    Oxirgi o‘yinlar
+                                </h2>
+                            </div>
+
+                            <a href="#" class="inter-700 text-[13px] text-[#60a5fa] hover:text-white">
+                                Barchasi
+                            </a>
+                        </div>
+
+                        <div class="mt-5 overflow-x-auto">
+                            <table class="w-full min-w-[560px] border-collapse">
+                                <thead>
+                                    <tr class="border-b border-white/10 text-left">
+                                        <th class="py-3 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">O‘yin</th>
+                                        <th class="py-3 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Sana</th>
+                                        <th class="py-3 pr-4 inter-700 text-[12px] uppercase tracking-[1px] text-[#64748b]">Futbolchilar</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-4 pr-4 inter-600 text-[14px]">Yakshanba o‘yini</td>
+                                        <td class="py-4 pr-4 inter-500 text-[14px] text-[#94a3b8]">26.05.2026</td>
+                                        <td class="py-4 pr-4 inter-700 text-[14px] text-[#60a5fa]">18</td>
+                                    </tr>
+
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-4 pr-4 inter-600 text-[14px]">Haftalik match</td>
+                                        <td class="py-4 pr-4 inter-500 text-[14px] text-[#94a3b8]">19.05.2026</td>
+                                        <td class="py-4 pr-4 inter-700 text-[14px] text-[#60a5fa]">22</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="py-4 pr-4 inter-600 text-[14px]">Mini turnir</td>
+                                        <td class="py-4 pr-4 inter-500 text-[14px] text-[#94a3b8]">12.05.2026</td>
+                                        <td class="py-4 pr-4 inter-700 text-[14px] text-[#60a5fa]">16</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOpen = document.getElementById('sidebarOpen');
+        const sidebarClose = document.getElementById('sidebarClose');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function openSidebar() {
+            sidebar.classList.remove('max-[900px]:-translate-x-full');
+            sidebarOverlay.classList.remove('max-[900px]:opacity-0', 'max-[900px]:pointer-events-none');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('max-[900px]:-translate-x-full');
+            sidebarOverlay.classList.add('max-[900px]:opacity-0', 'max-[900px]:pointer-events-none');
+        }
+
+        sidebarOpen.addEventListener('click', openSidebar);
+        sidebarClose.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+    </script>
+
+</body>
+
+</html>
